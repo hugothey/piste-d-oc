@@ -534,8 +534,8 @@ const norm=x=>x.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[
 function localPlaces(q){const all=new Map();PLACES.forEach(([n,la,lo])=>all.set(n,[la,lo]));P.forEach(p=>{if(!all.has(p.c))all.set(p.c,[p.lat,p.lon,p.d])});const nq=norm(q);
  return [...all].filter(([n])=>norm(n).includes(nq)).sort((a,b)=>norm(a[0]).indexOf(nq)-norm(b[0]).indexOf(nq)).slice(0,6).map(([n,[la,lo]])=>({n,la,lo,dep:""}))}
 async function geocode(q){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),5000);
-  const r=await fetch(`https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(q)}&fields=nom,centre,codeDepartement&boost=population&limit=25`,{signal:ctl.signal});clearTimeout(tm);
-  if(!r.ok)throw 0;const j=await r.json(),L=j.filter(c=>OCCD.includes(c.codeDepartement)&&c.centre).slice(0,6).map(c=>({n:c.nom,la:c.centre.coordinates[1],lo:c.centre.coordinates[0],dep:c.codeDepartement}));
+  const r=await fetch(`https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(q)}&fields=nom,centre,mairie,codeDepartement&boost=population&limit=25`,{signal:ctl.signal});clearTimeout(tm);
+  if(!r.ok)throw 0;const j=await r.json(),L=j.filter(c=>OCCD.includes(c.codeDepartement)&&(c.mairie||c.centre)).slice(0,6).map(c=>{const g=(c.mairie||c.centre).coordinates;return {n:c.nom,la:g[1],lo:g[0],dep:c.codeDepartement}});
   return L.length?L:localPlaces(q)}catch(e){return localPlaces(q)}}
 const PINSVG=`<svg viewBox="0 0 32 44" width="32" height="44" aria-hidden="true"><path d="M16 43C16 43 2 26 2 16a14 14 0 0128 0c0 10-14 27-14 27z" fill="#D9A441" stroke="#17324D" stroke-width="2.5"/><circle cx="16" cy="16" r="5.5" fill="#fff" stroke="#17324D" stroke-width="2"/></svg>`;
 let GEO=[],geoT=null,placePin=null;
