@@ -561,7 +561,7 @@ let PINS=null;
 function initMap(){
  if(!window.L){return fallback("Carte simplifiée : la carte détaillée a besoin du réseau. Pincez avec deux doigts pour zoomer.")}
  const wmts=(layerName,fmt)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layerName}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=${fmt}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
- map=L.map("lmap",{zoomControl:false,minZoom:7,maxZoom:18,maxBounds:[[41.6,-1.6],[45.8,5.9]]}).fitBounds([[42.35,-0.35],[45.05,4.85]]);
+ map=L.map("lmap",{zoomControl:false,minZoom:5,maxZoom:18,maxBounds:[[38.5,-7.5],[49.5,11.5]]}).fitBounds([[42.35,-0.35],[45.05,4.85]]);
  const base=L.tileLayer(wmts("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2","image/png"),{maxZoom:18,attribution:"© IGN – Plan IGN"}).addTo(map);
  const photo=L.tileLayer(wmts("ORTHOIMAGERY.ORTHOPHOTOS","image/jpeg"),{maxZoom:18,attribution:"© IGN – Photographies aériennes"});
  const SW=L.Control.extend({onAdd(){const b=L.DomUtil.create("button","mapsw");b.type="button";const set=()=>{const on=map.hasLayer(photo);b.textContent=on?"Plan":"Photos";b.setAttribute("aria-label",on?"Afficher le plan":"Afficher les photos aériennes")};set();
