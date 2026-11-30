@@ -200,7 +200,6 @@ textarea{min-height:130px;resize:vertical}.field{height:48px}
 .onbbox h2{margin:6px 0 8px;font-size:1.4em}.onbbox p{margin:0 0 14px}
 .onbimg{height:170px;display:grid;place-items:center;margin:4px auto 10px;width:170px;border-radius:50%;background:color-mix(in srgb,var(--c) 16%,#fff)}.onbimg img{height:150px;object-fit:contain}
 .onbskip{position:absolute;top:12px;right:14px}
-.mapsearch{position:relative}
 .georesults{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:1200;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(23,50,77,.18);padding:4px;max-height:320px;overflow:auto}
 .geoh{margin:6px 12px 2px;font-size:.8em;text-transform:uppercase;letter-spacing:.06em}
 .georow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 10px;font:inherit;color:inherit;cursor:pointer}.georow:hover,.georow:focus{background:#EEF5FA}
@@ -212,7 +211,7 @@ textarea{min-height:130px;resize:vertical}.field{height:48px}
 .acc{text-align:left;max-height:92vh;overflow:auto}.acc h2,.acc>p{text-align:center}.acc .field{margin-top:4px}
 .accage{border:0;margin:12px 0 0;padding:0;display:grid;gap:6px}.accage label,.accpar{display:flex;gap:8px;align-items:center;font-size:.95em}
 .accpar{margin-top:10px;align-items:flex-start;background:#FFF7E6;border-radius:10px;padding:10px}.accerr{color:var(--terre);font-weight:700;min-height:1.2em;margin:10px 0}
-.leaflet-control-layers{border-radius:12px!important;font:inherit}
+.mapsearch{z-index:1300}.mapsw{background:#fff;border:2px solid rgba(0,0,0,.2);border-radius:10px;padding:6px 10px;font:600 13px Inter,system-ui,sans-serif;color:#17324D;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .onbdots{display:flex;gap:6px;justify-content:center;margin:0 0 16px}.onbdots span{width:8px;height:8px;border-radius:4px;background:#D8DEE5}.onbdots span.on{width:22px;background:var(--bleu)}
 .packrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.packrow .btn{min-height:40px;padding:0 14px;font-size:.9em}
 .deps summary{cursor:pointer;font-weight:700;color:var(--bleu);padding:10px 0;min-height:44px}
@@ -557,7 +556,9 @@ function initMap(){
  L.control.zoom({position:"topright",zoomInTitle:"Zoomer",zoomOutTitle:"Dézoomer"}).addTo(map);
  const base=L.tileLayer(wmts("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2","image/png"),{maxZoom:18,attribution:"© IGN – Plan IGN"}).addTo(map);
  const photo=L.tileLayer(wmts("ORTHOIMAGERY.ORTHOPHOTOS","image/jpeg"),{maxZoom:18,attribution:"© IGN – Photographies aériennes"});
- L.control.layers({"Plan":base,"Photos aériennes":photo},null,{position:"topright"}).addTo(map);
+ const SW=L.Control.extend({onAdd(){const b=L.DomUtil.create("button","mapsw");b.type="button";const set=()=>{const on=map.hasLayer(photo);b.textContent=on?"Plan":"Photos";b.setAttribute("aria-label",on?"Afficher le plan":"Afficher les photos aériennes")};set();
+  L.DomEvent.disableClickPropagation(b);b.onclick=()=>{if(map.hasLayer(photo)){map.removeLayer(photo);base.addTo(map)}else{map.removeLayer(base);photo.addTo(map)}set()};return b}});
+ new SW({position:"topright"}).addTo(map);
  base.on("tileload",()=>{if(!tilesOk){tilesOk=true;$("#mapnote").textContent="Pincez pour zoomer jusqu’aux villages et aux routes."}});
  layer=L.layerGroup().addTo(map);
  map.on("click",e=>{if(PICK)setHome(nearestName(e.latlng.lat,e.latlng.lng),e.latlng.lat,e.latlng.lng)});
