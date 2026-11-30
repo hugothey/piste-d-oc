@@ -918,7 +918,8 @@ function loginHTML(err="",info=""){return `<div class="onbbox acc"><button class
  <p id="ac-err" role="alert" class="accerr">${esc(err)}</p>${info?`<p class="meta" style="color:#1F7A4D;font-weight:700;margin:0 0 10px">${esc(info)}</p>`:""}
  <button class="btn blue full" data-lgok="1">Se connecter</button>
  <button class="linkb" data-lgforgot="1" style="display:block;margin:12px auto 0">Mot de passe oublié ?</button>
- <button class="linkb" data-accshow="1" style="display:block;margin:8px auto 0">Pas encore de compte ? Créer un compte</button></div>`}
+ <button class="linkb" data-accshow="1" style="display:block;margin:8px auto 0">Pas encore de compte ? Créer un compte</button>
+ <p class="meta" style="margin:12px 0 0;font-size:.85em;text-align:center">Compte créé avant le 30 novembre 2026, sans mot de passe ? Touchez « Créer un compte » avec la même adresse : vos camins sur ce téléphone sont gardés.</p></div>`}
 function showLogin(err,info){let el=$("#onb");if(!el){document.body.insertAdjacentHTML("beforeend",`<div id="onb" class="onb" role="dialog" aria-modal="true" aria-labelledby="onbt"></div>`);el=$("#onb")}el.innerHTML=loginHTML(err,info);const f=$(err?"#lg-pw":"#lg-em");if(f)f.focus()}
 async function doLogin(){const em=$("#lg-em").value.trim(),pw=$("#lg-pw").value;if(!em||!pw)return showLogin("Indiquez votre e-mail et votre mot de passe.");
  try{const r=await fetch(SUPA.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:sbH(),body:JSON.stringify({email:em,password:pw})});const j=await r.json().catch(()=>({}));if(!r.ok)return showLogin(authErr(j));
@@ -944,9 +945,9 @@ async function deleteAccount(){if(!confirm("Supprimer définitivement votre comp
  if(S.sess){try{await sbApi("/rest/v1/rpc/supprimer_mon_compte",{method:"POST",body:"{}"})}catch(e){toast("Suppression impossible pour l’instant : vérifiez votre réseau.");return}}
  try{localStorage.removeItem("pistedoc-v2");if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}catch(e){}location.reload()}
 /* ---------- Compte : création dès l’arrivée */
-function accHTML(err=""){const a=S.accDraft||{};return `<div class="onbbox acc"><button class="linkb onbskip" data-accskip="1">Plus tard</button>
+function accHTML(err=""){const a=S.accDraft||{},up=!!a.upgrade;return `<div class="onbbox acc"><button class="linkb onbskip" data-accskip="1">Plus tard</button>
  <div class="onbimg" style="--c:#3B7EA1;width:120px;height:120px"><img src="${img("Rive")}" alt="" style="height:108px"></div>
- <h2 id="onbt">Créez votre compte</h2><p class="meta" style="margin:0 0 14px">Gardez vos camins, vos Veilleurs et votre équipe.</p>
+ <h2 id="onbt">${up?"Protégez votre compte":"Créez votre compte"}</h2><p class="meta" style="margin:0 0 14px">${up?"Nouveau : choisissez un mot de passe pour retrouver vos camins sur tous vos appareils, même après avoir supprimé l’appli.":"Gardez vos camins, vos Veilleurs et votre équipe."}</p>
  <label class="meta" for="ac-ps">Nom de l’équipe</label><input id="ac-ps" class="field" maxlength="40" autocomplete="nickname" placeholder="Ex. : Les explorateurs du Lot" value="${esc(a.ps||"")}">
  <p class="meta" style="margin:4px 0 10px;font-size:.85em">Pas de prénom ni de nom d’enfant : ce nom est visible par les autres joueurs.</p>
  <label class="meta" for="ac-em">E-mail</label><input id="ac-em" class="field" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" value="${esc(a.em||"")}">
@@ -956,10 +957,10 @@ function accHTML(err=""){const a=S.accDraft||{};return `<div class="onbbox acc">
  <label class="accpar" id="ac-parw" ${a.age==="m15"?"":"hidden"}><input type="checkbox" id="ac-par" ${a.par?"checked":""}> Je suis le parent ou le tuteur, et j’autorise la création de ce compte.</label>
  <label class="accpar" style="background:#EEF5FA"><input type="checkbox" id="ac-cgu" ${a.cgu?"checked":""}> <span>J’ai lu et j’accepte les <button class="linkb" type="button" data-legal="cgu">conditions d’utilisation</button> et la <button class="linkb" type="button" data-legal="privacy">politique de confidentialité</button>.</span></label>
  <p id="ac-err" role="alert" class="accerr">${esc(err)}</p>
- <button class="btn blue full" data-accok="1">Créer mon compte</button>
+ <button class="btn blue full" data-accok="1">${up?"Enregistrer mon mot de passe":"Créer mon compte"}</button>
  ${SUPA.url?`<button class="linkb" data-lgshow="1" style="display:block;margin:12px auto 0">J’ai déjà un compte : se connecter</button>`:`<p class="meta" style="margin:10px 0 0;font-size:.85em;text-align:center">Votre compte est enregistré sur ce téléphone.</p>`}</div>`}
 function showAcc(err){let el=$("#onb");if(!el){document.body.insertAdjacentHTML("beforeend",`<div id="onb" class="onb" role="dialog" aria-modal="true" aria-labelledby="onbt"></div>`);el=$("#onb")}el.innerHTML=accHTML(err);const f=$("#ac-ps");if(f&&!err)f.focus()}
-function accDraft(){const g=$('input[name="ac-age"]:checked');S.accDraft={ps:$("#ac-ps").value.trim(),em:$("#ac-em").value.trim(),age:g?g.value:"",cgu:!!($("#ac-cgu")&&$("#ac-cgu").checked),par:!!($("#ac-par")&&$("#ac-par").checked)};return S.accDraft}
+function accDraft(){const g=$('input[name="ac-age"]:checked');S.accDraft={upgrade:!!(S.accDraft&&S.accDraft.upgrade),ps:$("#ac-ps").value.trim(),em:$("#ac-em").value.trim(),age:g?g.value:"",cgu:!!($("#ac-cgu")&&$("#ac-cgu").checked),par:!!($("#ac-par")&&$("#ac-par").checked)};return S.accDraft}
 async function accSubmit(){const a=accDraft(),pw=$("#ac-pw")?$("#ac-pw").value:"";
  if(a.ps.length<2)return showAcc("Choisissez un nom d’équipe (2 caractères minimum).");
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.em))return showAcc("Vérifiez l’adresse e-mail.");
@@ -1090,7 +1091,7 @@ let hqT=null;document.addEventListener("input",e=>{if(e.target.id!=="hq")return;
  hqT=setTimeout(async()=>{const L=await geocode(v.trim());if(!$("#hq")||$("#hq").value!==v||!L.length)return;$("#hlist").innerHTML=L.map(c=>`<button class="item hitem" data-home="${esc(c.n)}" data-la="${c.la}" data-lo="${c.lo}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3B7EA1" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>${esc(c.n)}${c.dep?` <span class="meta">(${c.dep})</span>`:""}</span></button>`).join("")},250)});
 applyPrefs();try{initMap()}catch(err){fallback("La carte détaillée n’a pas pu se charger.")}
 const h=(location.hash||"").slice(1);go(["carte","pistes","news","compte"].includes(h)?h:"carte");
-authFromHash().then(done=>{if(done)return;if(S.sess)sbFresh().then(ok=>{if(!ok&&S.account&&S.account.online){S.sess=null;S.account=null;save();renderCompte()}});if(!S.account&&!S.accAsk)showAcc();else if(!S.onb)showOnb(0)});
+authFromHash().then(done=>{if(done)return;if(S.sess)sbFresh().then(ok=>{if(!ok&&S.account&&S.account.online){S.sess=null;S.account=null;save();renderCompte()}});if(SUPA.url&&S.account&&!S.account.online&&!S.sess){const a=S.account;S.accDraft={upgrade:true,ps:a.pseudo,em:a.email,age:a.age,par:!!a.parent};S.account=null;save();return showAcc()}if(!S.account&&!S.accAsk)showAcc();else if(!S.onb)showOnb(0)});
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register("sw.js")}catch(e){}
 }
 
