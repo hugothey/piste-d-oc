@@ -1,5 +1,5 @@
 /* Piste d’Òc — service worker : appli disponible sans réseau + tuiles IGN gardées */
-const VERSION = "pistedoc-v2";
+const VERSION = "pistedoc-v3";
 const APP = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"];
 const TUILES = "pistedoc-tuiles";   // cartes vues en ligne (limitées)
@@ -35,13 +35,13 @@ self.addEventListener("fetch", e => {
   }
   // Pages : réseau d'abord (pour avoir la dernière version), sinon la copie gardée
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then(r => { caches.open(VERSION).then(c => c.put("index.html", r.clone())); return r; })
+    e.respondWith(fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put("index.html", cp)); } return r; })
       .catch(() => caches.match("index.html")));
     return;
   }
   // Le reste (icônes, Leaflet, polices) : copie gardée, sinon réseau
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
-    if (r.ok && (url.origin === location.origin || url.host.endsWith("gstatic.com") || url.host.endsWith("googleapis.com") || url.host === "cdnjs.cloudflare.com")) {
+    if (r.ok && (url.origin === location.origin || url.host === "cdnjs.cloudflare.com")) {
       const cp = r.clone(); caches.open(VERSION).then(c => c.put(req, cp));
     }
     return r;
