@@ -249,6 +249,8 @@ ol.how{padding-left:20px;margin:6px 0}ol.how li{margin:6px 0}
 .mk{width:36px;height:45px;transition:transform .15s;transform-origin:50% 100%}.mk svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 .mk.sel{transform:scale(1.35)}
 .mk .ok{position:absolute;right:-3px;top:-3px;width:18px;height:18px;border-radius:9px;background:var(--sauge);color:#fff;font-size:12px;line-height:18px;text-align:center;border:2px solid #fff}
+
+#v-compte>h1{margin-bottom:14px}.box>h3{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -557,10 +559,9 @@ function showPlace(c){$("#geores").hidden=true;$("#q").value="";renderCarte();$(
 let PINS=null;
 /* Carte réelle : Plan IGN (Géoplateforme), zoom jusqu'aux rues et lieux-dits */
 function initMap(){
- if(!window.L){return fallback("Carte simplifiée : la carte détaillée a besoin du réseau. Pincez ou utilisez + et − pour zoomer.")}
+ if(!window.L){return fallback("Carte simplifiée : la carte détaillée a besoin du réseau. Pincez avec deux doigts pour zoomer.")}
  const wmts=(layerName,fmt)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layerName}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=${fmt}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
  map=L.map("lmap",{zoomControl:false,minZoom:7,maxZoom:18,maxBounds:[[41.6,-1.6],[45.8,5.9]]}).fitBounds([[42.35,-0.35],[45.05,4.85]]);
- L.control.zoom({position:"topright",zoomInTitle:"Zoomer",zoomOutTitle:"Dézoomer"}).addTo(map);
  const base=L.tileLayer(wmts("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2","image/png"),{maxZoom:18,attribution:"© IGN – Plan IGN"}).addTo(map);
  const photo=L.tileLayer(wmts("ORTHOIMAGERY.ORTHOPHOTOS","image/jpeg"),{maxZoom:18,attribution:"© IGN – Photographies aériennes"});
  const SW=L.Control.extend({onAdd(){const b=L.DomUtil.create("button","mapsw");b.type="button";const set=()=>{const on=map.hasLayer(photo);b.textContent=on?"Plan":"Photos";b.setAttribute("aria-label",on?"Afficher le plan":"Afficher les photos aériennes")};set();
@@ -569,7 +570,7 @@ function initMap(){
  base.on("tileload",()=>{if(!tilesOk){tilesOk=true;$("#mapnote").textContent="Pincez pour zoomer jusqu’aux villages et aux routes."}});
  layer=L.layerGroup().addTo(map);
  map.on("click",e=>{if(PICK)setHome(nearestName(e.latlng.lat,e.latlng.lng),e.latlng.lat,e.latlng.lng)});
- setTimeout(()=>{if(!tilesOk)fallback("Carte simplifiée : la carte détaillée a besoin du réseau. Pincez ou utilisez + et − pour zoomer.")},4000);
+ setTimeout(()=>{if(!tilesOk)fallback("Carte simplifiée : la carte détaillée a besoin du réseau. Pincez avec deux doigts pour zoomer.")},4000);
 }
 function fallback(msg){$("#lmap").hidden=true;$("#smap").hidden=false;$("#mapnote").textContent=msg;map=null;drawSimple(filtered())}
 const OUT=[[1.45,45.05],[2.2,44.9],[3.1,44.95],[3.4,44.95],[3.9,44.6],[4.0,44.45],[4.25,44.35],[4.65,44.3],[4.65,44.0],[4.85,43.9],[4.6,43.65],[4.4,43.45],[4.0,43.55],[3.7,43.4],[3.25,43.25],[3.05,43.05],[3.03,42.75],[3.05,42.55],[3.17,42.43],[2.7,42.4],[2.3,42.43],[1.95,42.45],[1.72,42.5],[1.4,42.6],[0.9,42.8],[0.65,42.7],[0.3,42.7],[-0.1,42.8],[-0.33,42.85],[-0.1,43.3],[0.0,43.6],[-0.2,43.8],[0.1,44.1],[0.6,44.2],[0.9,44.4],[1.0,44.6],[1.3,44.85]];
@@ -609,7 +610,7 @@ function drawSimple(list){const k=390/VB.w,ps=pts;
  if(lvl>=2)[...RD.ham,...LDITS()].filter(h=>h.l<=lvl).forEach(h=>{const m=`<circle cx="${h.x}" cy="${h.y}" r="${1.4/k}" fill="#17324D"/>`;labels+=lab(h.x,h.y,h.n,10.5/k,`font-style="italic" fill="#3B5B78"`,m)||m});
  labels=`<defs>${defs}</defs>${lines}${labels}`;
  $("#smap").innerHTML=`<svg viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Carte simplifiée de l’Occitanie"><rect x="-50" y="-100" width="490" height="500" fill="#C4DEEE"/><image href="${lvl>=2?IMG.reliefHi:IMG.relief}" x="0" y="${Y0}" width="390" height="${YH}" preserveAspectRatio="none"/>${veil}${small}${trails}${road}<polygon points="${pts(OUT)}" fill="none" stroke="#3B7EA1" stroke-width="${1.8/k}" stroke-linejoin="round" stroke-dasharray="${6/k} ${3/k}"/>${labels}`+(S.homeLoc?(()=>{const[hx,hy]=pj([S.homeLoc.lon,S.homeLoc.lat]),r=RAY/111*97;return `<circle cx="${hx}" cy="${hy}" r="${r}" fill="#3B7EA1" fill-opacity=".08" stroke="#3B7EA1" stroke-width="${1.4/k}" stroke-dasharray="${4/k} ${3/k}"/>`})():"")+
- list.map(p=>{const[x,y]=pj([p.lon,p.lat]);const s=(sel===p.id?1.05:.78)/Math.sqrt(k);return `<g class="pin" data-id="${p.id}" style="cursor:pointer" transform="translate(${(x-20*s).toFixed(2)},${(y-48*s).toFixed(2)}) scale(${s.toFixed(3)})">${pin(p.v).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`}).join("")+(S.homeLoc?(()=>{const[hx,hy]=pj([S.homeLoc.lon,S.homeLoc.lat]),s=.8/Math.sqrt(k);return `<g transform="translate(${hx-12*s},${hy-26*s}) scale(${s})"><path d="M12 26c-1-4-10-9-10-15a10 10 0 0120 0c0 6-9 11-10 15z" fill="#17324D" stroke="#fff" stroke-width="2"/><path d="M7 12l5-4.5 5 4.5v5h-3.2v-3.4h-3.6V17H7z" fill="#fff"/></g>`})():"")+(PINS?(()=>{const[px,py]=pj([PINS.lo,PINS.la]),s=1/Math.sqrt(k);return `<g transform="translate(${px-16*s},${py-44*s}) scale(${s})">${PINSVG.replace(/^<svg[^>]*>|<\/svg>$/g,"")}<text x="16" y="-6" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(PINS.n)}</text></g>`})():"")+`</svg><div class="zbtn"><button data-z="1" aria-label="Zoomer">+</button><button data-z="-1" aria-label="Dézoomer">−</button></div>`}
+ list.map(p=>{const[x,y]=pj([p.lon,p.lat]);const s=(sel===p.id?1.05:.78)/Math.sqrt(k);return `<g class="pin" data-id="${p.id}" style="cursor:pointer" transform="translate(${(x-20*s).toFixed(2)},${(y-48*s).toFixed(2)}) scale(${s.toFixed(3)})">${pin(p.v).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`}).join("")+(S.homeLoc?(()=>{const[hx,hy]=pj([S.homeLoc.lon,S.homeLoc.lat]),s=.8/Math.sqrt(k);return `<g transform="translate(${hx-12*s},${hy-26*s}) scale(${s})"><path d="M12 26c-1-4-10-9-10-15a10 10 0 0120 0c0 6-9 11-10 15z" fill="#17324D" stroke="#fff" stroke-width="2"/><path d="M7 12l5-4.5 5 4.5v5h-3.2v-3.4h-3.6V17H7z" fill="#fff"/></g>`})():"")+(PINS?(()=>{const[px,py]=pj([PINS.lo,PINS.la]),s=1/Math.sqrt(k);return `<g transform="translate(${px-16*s},${py-44*s}) scale(${s})">${PINSVG.replace(/^<svg[^>]*>|<\/svg>$/g,"")}<text x="16" y="-6" text-anchor="middle" font-size="14" font-weight="700" fill="#17324D" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(PINS.n)}</text></g>`})():"")+`</svg>`}
 function zoomAt(f,cx,cy){const w=Math.min(390,Math.max(390/8,VB.w/f)),h=w*AR;cx=cx??VB.x+VB.w/2;cy=cy??VB.y+VB.h/2;const rx=(cx-VB.x)/VB.w,ry=(cy-VB.y)/VB.h;VB={x:cx-rx*w,y:cy-ry*h,w,h};clampVB();drawSimple(filtered())}
 function clampVB(){VB.x=Math.min(390-VB.w,Math.max(0,VB.x));VB.y=Math.min(Y0+YH-VB.h,Math.max(Y0,VB.y))}
 (()=>{const el=$("#smap");if(!el)return;const pt=new Map();let moved=0,last=null,pd=0;
