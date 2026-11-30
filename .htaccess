@@ -1,9 +1,19 @@
-# Piste d'Òc — réglages pour l'hébergement OVH (Apache)
+# Piste d'Òc — réglages de sécurité pour l'hébergement OVH (Apache)
 Options -Indexes
+ServerSignature Off
 RewriteEngine On
-# Toujours en HTTPS (le certificat SSL gratuit doit être activé dans l'espace client OVH)
+
+# Toujours en HTTPS
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Fichiers cachés (dépôt Git, réglages) jamais accessibles, sauf la validation du certificat
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (^|/)\. - [F]
+
+# Seules les lectures sont autorisées (site statique)
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+RewriteRule ^ - [F]
 
 AddType application/manifest+json .webmanifest
 AddDefaultCharset utf-8
@@ -16,9 +26,14 @@ AddDefaultCharset utf-8
   <FilesMatch "\.(png|svg|ico)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr; font-src 'self' data:; connect-src 'self' https://geo.api.gouv.fr https://data.geopf.fr https://wwodwtijvdkzlfqzxfzi.supabase.co; manifest-src 'self'; worker-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Frame-Options "DENY"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+  Header always unset X-Powered-By
 </IfModule>
 
 <IfModule mod_deflate.c>
