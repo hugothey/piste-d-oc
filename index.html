@@ -251,6 +251,8 @@ ol.how{padding-left:20px;margin:6px 0}ol.how li{margin:6px 0}
 .mk .ok{position:absolute;right:-3px;top:-3px;width:18px;height:18px;border-radius:9px;background:var(--sauge);color:#fff;font-size:12px;line-height:18px;text-align:center;border:2px solid #fff}
 
 #v-compte>h1{margin-bottom:14px}.box>h3{margin-bottom:10px}
+
+.onb.gate{background:#EEF2F5;align-items:start;overflow:auto}.onb.gate .onbbox{margin:auto 0}
 </style>
 </head>
 <body>
@@ -899,7 +901,7 @@ const SITE="https://piste-d-oc.com/";
 function sbH(auth){const h={"Content-Type":"application/json",apikey:SUPA.key};if(auth&&S.sess)h.Authorization="Bearer "+S.sess.at;return h}
 function sbSess(j){S.sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-60)*1000,uid:j.user&&j.user.id,email:j.user&&j.user.email};localStorage.setItem("pistedoc-v2",JSON.stringify(S))}
 async function sbFresh(){if(!S.sess)return false;if(Date.now()<S.sess.exp)return true;
- try{const r=await fetch(SUPA.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:sbH(),body:JSON.stringify({refresh_token:S.sess.rt})});if(!r.ok)throw 0;sbSess(await r.json());return true}catch(e){return false}}
+ try{const r=await fetch(SUPA.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:sbH(),body:JSON.stringify({refresh_token:S.sess.rt})});if(!r.ok)return r.status>=400&&r.status<500?false:null;sbSess(await r.json());return true}catch(e){return null}}
 async function sbApi(path,opt={}){if(!await sbFresh())throw new Error("session");const r=await fetch(SUPA.url+path,{...opt,headers:{...sbH(true),...(opt.headers||{})}});if(!r.ok)throw new Error("api "+r.status);const t=await r.text();return t?JSON.parse(t):null}
 function syncData(){const done={};Object.entries(S.done||{}).forEach(([k,v])=>{const{ph,...rest}=v||{};done[k]=rest});return {done,fav:S.fav,jokers:S.jokers,perfect:S.perfect,team:S.team,avatar:S.avatar,homeLoc:S.homeLoc||null,pseudo:S.pseudo}}
 let syncT=null;
@@ -911,7 +913,7 @@ async function afterLogin(){const pr=(await sbApi("/rest/v1/profils?select=pseud
 function authErr(j){const m=(j&&(j.msg||j.error_description||j.message||j.error))||"";
  if(/invalid login|invalid_grant|credentials/i.test(m))return "E-mail ou mot de passe incorrect.";if(/not confirmed/i.test(m))return "Confirmez d’abord votre e-mail : ouvrez le lien reçu, puis connectez-vous.";
  if(/registered|exists/i.test(m))return "Un compte existe déjà avec cet e-mail : connectez-vous.";if(/rate|security purposes|too many/i.test(m))return "Trop d’essais : patientez une minute puis réessayez.";if(/password/i.test(m))return "Mot de passe trop faible : 8 caractères minimum, avec lettres et chiffres.";return "Une erreur est survenue. Réessayez dans un instant."}
-function loginHTML(err="",info=""){return `<div class="onbbox acc"><button class="linkb onbskip" data-accskip="1">Plus tard</button>
+function loginHTML(err="",info=""){return `<div class="onbbox acc">
  <div class="onbimg" style="--c:#3B7EA1;width:110px;height:110px"><img src="${img("Rive")}" alt="" style="height:98px"></div>
  <h2 id="onbt">Se connecter</h2><p class="meta" style="margin:0 0 14px">Retrouvez vos camins et vos Veilleurs sur ce téléphone.</p>
  <label class="meta" for="lg-em">E-mail</label><input id="lg-em" class="field" type="email" autocomplete="email" inputmode="email" value="${esc((S.accDraft&&S.accDraft.em)||"")}">
@@ -921,10 +923,12 @@ function loginHTML(err="",info=""){return `<div class="onbbox acc"><button class
  <button class="linkb" data-lgforgot="1" style="display:block;margin:12px auto 0">Mot de passe oublié ?</button>
  <button class="linkb" data-accshow="1" style="display:block;margin:8px auto 0">Pas encore de compte ? Créer un compte</button>
  <p class="meta" style="margin:12px 0 0;font-size:.85em;text-align:center">Compte créé avant le 30 novembre 2026, sans mot de passe ? Touchez « Créer un compte » avec la même adresse : vos camins sur ce téléphone sont gardés.</p></div>`}
-function showLogin(err,info){let el=$("#onb");if(!el){document.body.insertAdjacentHTML("beforeend",`<div id="onb" class="onb" role="dialog" aria-modal="true" aria-labelledby="onbt"></div>`);el=$("#onb")}el.innerHTML=loginHTML(err,info);const f=$(err?"#lg-pw":"#lg-em");if(f)f.focus()}
+function authed(){return !!(S.sess&&S.account&&S.account.online)}
+function gateEl(){let el=$("#onb");if(!el){document.body.insertAdjacentHTML("beforeend",`<div id="onb" class="onb" role="dialog" aria-modal="true" aria-labelledby="onbt"></div>`);el=$("#onb")}el.classList.toggle("gate",!authed());return el}
+function showLogin(err,info){const el=gateEl();el.innerHTML=loginHTML(err,info);const f=$(err?"#lg-pw":"#lg-em");if(f)f.focus()}
 async function doLogin(){const em=$("#lg-em").value.trim(),pw=$("#lg-pw").value;if(!em||!pw)return showLogin("Indiquez votre e-mail et votre mot de passe.");
  try{const r=await fetch(SUPA.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:sbH(),body:JSON.stringify({email:em,password:pw})});const j=await r.json().catch(()=>({}));if(!r.ok)return showLogin(authErr(j));
-  sbSess(j);await afterLogin();toast(`Bon retour, ${S.pseudo} !`);const want=S.accWant;delete S.accWant;save();$("#onb").remove();renderCompte();applyPrefs();renderCarte();if(want){const p=P.find(x=>x.id===want);if(p)openSheet(p.t,pisteHTML(p),tintOf(p.v))}}
+  sbSess(j);await afterLogin();toast(`Bon retour, ${S.pseudo} !`);const want=S.accWant;delete S.accWant;save();if(!S.onb&&!want){renderCompte();applyPrefs();renderCarte();return showOnb(0)}$("#onb").remove();renderCompte();applyPrefs();renderCarte();if(want){const p=P.find(x=>x.id===want);if(p)openSheet(p.t,pisteHTML(p),tintOf(p.v))}}
  catch(e){showLogin("Pas de réseau : réessayez dans un instant.")}}
 async function doForgot(){const em=$("#lg-em").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return showLogin("Indiquez d’abord votre e-mail, puis touchez « Mot de passe oublié ? ».");
  try{await fetch(SUPA.url+"/auth/v1/recover?redirect_to="+encodeURIComponent(SITE),{method:"POST",headers:sbH(),body:JSON.stringify({email:em})})}catch(e){}
@@ -932,7 +936,7 @@ async function doForgot(){const em=$("#lg-em").value.trim();if(!/^[^\s@]+@[^\s@]
 function newPwHTML(err=""){return `<div class="onbbox acc"><h2 id="onbt" style="margin-top:6px">Nouveau mot de passe</h2><p class="meta" style="margin:0 0 14px">Choisissez un mot de passe d’au moins 8 caractères.</p>
  <label class="meta" for="np-pw">Nouveau mot de passe</label><input id="np-pw" class="field" type="password" autocomplete="new-password" minlength="8">
  <p id="ac-err" role="alert" class="accerr">${esc(err)}</p><button class="btn blue full" data-npok="1">Enregistrer</button></div>`}
-function showNewPw(err){let el=$("#onb");if(!el){document.body.insertAdjacentHTML("beforeend",`<div id="onb" class="onb" role="dialog" aria-modal="true" aria-labelledby="onbt"></div>`);el=$("#onb")}el.innerHTML=newPwHTML(err);$("#np-pw").focus()}
+function showNewPw(err){const el=gateEl();el.innerHTML=newPwHTML(err);$("#np-pw").focus()}
 async function doNewPw(){const pw=$("#np-pw").value;if(pw.length<8)return showNewPw("8 caractères minimum.");
  try{await sbApi("/auth/v1/user",{method:"PUT",body:JSON.stringify({password:pw})});await afterLogin();$("#onb").remove();toast("Mot de passe modifié. Vous êtes connecté.");renderCompte();applyPrefs()}catch(e){showNewPw("Le lien a expiré : redemandez un e-mail depuis « Mot de passe oublié ? ».")}}
 async function authFromHash(){const h=new URLSearchParams((location.hash||"").replace(/^#/,""));if(!h.get("access_token")){if(h.get("error_description")){history.replaceState(null,"",location.pathname);showLogin("Ce lien n’est plus valable. Connectez-vous ou redemandez un e-mail.")}return false}
@@ -941,12 +945,12 @@ async function authFromHash(){const h=new URLSearchParams((location.hash||"").re
  if(type==="recovery"){showNewPw();return true}
  try{await afterLogin();toast("E-mail confirmé : bienvenue sur Piste d’Òc !");renderCompte();applyPrefs();if(!S.onb)showOnb(0)}catch(e){}return true}
 async function doLogout(){if(!confirm("Se déconnecter ? Vos camins restent enregistrés dans votre compte."))return;try{if(S.sess)await fetch(SUPA.url+"/auth/v1/logout",{method:"POST",headers:sbH(true)})}catch(e){}
- S.sess=null;S.account=null;save();renderCompte();toast("Vous êtes déconnecté.")}
+ S.sess=null;S.account=null;save();renderCompte();showLogin("","Vous êtes déconnecté. Connectez-vous pour continuer.")}
 async function deleteAccount(){if(!confirm("Supprimer définitivement votre compte et toutes vos données (en ligne et sur ce téléphone) ? Vous ne pourrez plus vous reconnecter avec ce compte."))return;
  if(S.sess){try{await sbApi("/rest/v1/rpc/supprimer_mon_compte",{method:"POST",body:"{}"})}catch(e){toast("Suppression impossible pour l’instant : vérifiez votre réseau.");return}}
  try{localStorage.removeItem("pistedoc-v2");if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}catch(e){}location.reload()}
 /* ---------- Compte : création dès l’arrivée */
-function accHTML(err=""){const a=S.accDraft||{},up=!!a.upgrade;return `<div class="onbbox acc"><button class="linkb onbskip" data-accskip="1">Plus tard</button>
+function accHTML(err=""){const a=S.accDraft||{},up=!!a.upgrade;return `<div class="onbbox acc">
  <div class="onbimg" style="--c:#3B7EA1;width:120px;height:120px"><img src="${img("Rive")}" alt="" style="height:108px"></div>
  <h2 id="onbt">${up?"Protégez votre compte":"Créez votre compte"}</h2><p class="meta" style="margin:0 0 14px">${up?"Nouveau : choisissez un mot de passe pour retrouver vos camins sur tous vos appareils, même après avoir supprimé l’appli.":"Gardez vos camins, vos Veilleurs et votre équipe."}</p>
  <label class="meta" for="ac-ps">Nom de l’équipe</label><input id="ac-ps" class="field" maxlength="40" autocomplete="nickname" placeholder="Ex. : Les explorateurs du Lot" value="${esc(a.ps||"")}">
@@ -960,7 +964,7 @@ function accHTML(err=""){const a=S.accDraft||{},up=!!a.upgrade;return `<div clas
  <p id="ac-err" role="alert" class="accerr">${esc(err)}</p>
  <button class="btn blue full" data-accok="1">${up?"Enregistrer mon mot de passe":"Créer mon compte"}</button>
  ${SUPA.url?`<button class="linkb" data-lgshow="1" style="display:block;margin:12px auto 0">J’ai déjà un compte : se connecter</button>`:`<p class="meta" style="margin:10px 0 0;font-size:.85em;text-align:center">Votre compte est enregistré sur ce téléphone.</p>`}</div>`}
-function showAcc(err){let el=$("#onb");if(!el){document.body.insertAdjacentHTML("beforeend",`<div id="onb" class="onb" role="dialog" aria-modal="true" aria-labelledby="onbt"></div>`);el=$("#onb")}el.innerHTML=accHTML(err);const f=$("#ac-ps");if(f&&!err)f.focus()}
+function showAcc(err){const el=gateEl();el.innerHTML=accHTML(err);const f=$("#ac-ps");if(f&&!err)f.focus()}
 function accDraft(){const g=$('input[name="ac-age"]:checked');S.accDraft={upgrade:!!(S.accDraft&&S.accDraft.upgrade),ps:$("#ac-ps").value.trim(),em:$("#ac-em").value.trim(),age:g?g.value:"",cgu:!!($("#ac-cgu")&&$("#ac-cgu").checked),par:!!($("#ac-par")&&$("#ac-par").checked)};return S.accDraft}
 async function accSubmit(){const a=accDraft(),pw=$("#ac-pw")?$("#ac-pw").value:"";
  if(a.ps.length<2)return showAcc("Choisissez un nom d’équipe (2 caractères minimum).");
@@ -978,7 +982,7 @@ async function accSubmit(){const a=accDraft(),pw=$("#ac-pw")?$("#ac-pw").value:"
  toast(SUPA.url?"Compte créé : confirmez votre e-mail.":"Compte créé. Bienvenue !");const want=S.accWant;delete S.accWant;save();if(!S.onb&&!want)return showOnb(0);$("#onb").remove();renderCompte();if(want){const p=P.find(x=>x.id===want);if(p)openSheet(p.t,pisteHTML(p),tintOf(p.v))}}
 const ONB=[["Rive","Bienvenue sur Piste d’Òc","Choisissez un camin sur la carte, près de chez vous. Chaque camin est gardé par un Veilleur."],["Zéphyr","Sur place, observez","Marchez jusqu’au point indiqué. La question s’ouvre seulement quand vous y êtes. Répondez, puis passez à l’étape suivante, que ce soit juste ou faux."],["Lune","Vérifiez vos réponses","À la fin, touchez « Vérifier mes réponses ». Tout est vert : les coordonnées de la cache s’affichent. Du rouge : deux essais guidés pour corriger, puis vos jokers."],["Silex","Trouvez la cache","Cherchez la cache, laissez un commentaire, et le Veilleur rejoint votre Cabinet. À 15, 30, 50 et 100 camins, des Veilleurs spéciaux se révèlent."],["Sylve","En sécurité","Un adulte accompagne toujours les enfants. Restez sur les chemins. En cas de danger, le bouton 112 est en bas de chaque écran de jeu."]];
 let onbI=0;
-function showOnb(i){onbI=i;const[v,t,x]=ONB[i],last=i===ONB.length-1;let el=$("#onb");if(!el){document.body.insertAdjacentHTML("beforeend",`<div id="onb" class="onb" role="dialog" aria-modal="true" aria-labelledby="onbt"></div>`);el=$("#onb")}
+function showOnb(i){if(!authed())return showAcc();onbI=i;const[v,t,x]=ONB[i],last=i===ONB.length-1;let el=$("#onb");if(!el){document.body.insertAdjacentHTML("beforeend",`<div id="onb" class="onb" role="dialog" aria-modal="true" aria-labelledby="onbt"></div>`);el=$("#onb")}el.classList.remove("gate");
  el.style.setProperty("--c",V[v].c);el.innerHTML=`<div class="onbbox"><button class="linkb onbskip" data-onbdone="1">Passer</button><div class="onbimg"><img src="${img(v)}" alt=""></div><p class="meta" style="margin:0">${i+1} / ${ONB.length}</p><h2 id="onbt">${t}</h2><p>${x}</p>
  <div class="onbdots">${ONB.map((_,k)=>`<span class="${k===i?"on":""}"></span>`).join("")}</div>
  <div class="row">${i?`<button class="btn alt" data-onb="${i-1}" style="flex:1">Retour</button>`:""}<button class="btn blue" ${last?'data-onbdone="1"':`data-onb="${i+1}"`} style="flex:2">${last?"C’est parti !":"Suivant"}</button></div></div>`;el.querySelector(".btn.blue").focus()}
@@ -1063,7 +1067,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,.pin");if
  if(t.dataset.legal){return openLegal(t.dataset.legal)}
  if(t.dataset.accback){return showAcc()}
  if(t.dataset.wipeall){deleteAccount();return}
- if(t.dataset.accskip){S.accAsk=1;delete S.accWant;save();if(!S.onb)return showOnb(0);$("#onb").remove();return}
+ if(t.dataset.accskip){return}
  if(t.dataset.accopen){return showAcc()}
  if(t.dataset.acclogout){doLogout();return}
  if(t.dataset.place!=null&&GEO[+t.dataset.place]){return showPlace(GEO[+t.dataset.place])}
@@ -1092,7 +1096,7 @@ let hqT=null;document.addEventListener("input",e=>{if(e.target.id!=="hq")return;
  hqT=setTimeout(async()=>{const L=await geocode(v.trim());if(!$("#hq")||$("#hq").value!==v||!L.length)return;$("#hlist").innerHTML=L.map(c=>`<button class="item hitem" data-home="${esc(c.n)}" data-la="${c.la}" data-lo="${c.lo}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3B7EA1" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>${esc(c.n)}${c.dep?` <span class="meta">(${c.dep})</span>`:""}</span></button>`).join("")},250)});
 applyPrefs();try{initMap()}catch(err){fallback("La carte détaillée n’a pas pu se charger.")}
 const h=(location.hash||"").slice(1);go(["carte","pistes","news","compte"].includes(h)?h:"carte");
-authFromHash().then(done=>{if(done)return;if(S.sess)sbFresh().then(ok=>{if(!ok&&S.account&&S.account.online){S.sess=null;S.account=null;save();renderCompte()}});if(SUPA.url&&S.account&&!S.account.online&&!S.sess){const a=S.account;S.accDraft={upgrade:true,ps:a.pseudo,em:a.email,age:a.age,par:!!a.parent};S.account=null;save();return showAcc()}if(!S.account&&!S.accAsk)showAcc();else if(!S.onb)showOnb(0)});
+authFromHash().then(done=>{if(done)return;if(S.sess)sbFresh().then(ok=>{if(ok===false&&S.account&&S.account.online){S.sess=null;S.account=null;save();renderCompte();showLogin("","Votre session a expiré : reconnectez-vous.")}});if(SUPA.url&&S.account&&!S.account.online&&!S.sess){const a=S.account;S.accDraft={upgrade:true,ps:a.pseudo,em:a.email,age:a.age,par:!!a.parent};S.account=null;save();return showAcc()}if(!authed())return S.accAsk?showLogin():showAcc();if(!S.onb)showOnb(0)});
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register("sw.js")}catch(e){}
 }
 
