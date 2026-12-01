@@ -313,6 +313,7 @@ ol.how{padding-left:20px;margin:6px 0}ol.how li{margin:6px 0}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="panel"><div class="phead"><h2 id="sheetTitle"></h2><button class="x" id="closeSheet" aria-label="Fermer">✕</button></div><div id="sheetBody"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="traces.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 {
@@ -493,8 +494,10 @@ const TEST=(()=>{try{if(/[?&]test=pdoc-hugo-17/.test(location.search))localStora
 const isOpen=p=>TEST||OPEN.has(p.id);
 /* Comptes : renseignez l’adresse et la clé publique Supabase pour activer les vrais comptes en ligne */
 var SUPA={url:"https://wwodwtijvdkzlfqzxfzi.supabase.co",key:"sb_publishable_h-TDclUXPlfcyPlj6wYWXw_8nU8Jj_u"};
+const TRC=window.PDOC_TR||{};
 const P=RAW.map((r,i)=>{const [t,c,d,lat,lon,v,va,km,dif,pous,chien,poi]=r;let min=Math.round((km*24+15+(dif===3?20:dif===4?40:0))/5)*5;min=Math.min(240,Math.max(40,min));
  return {id:slug(c)+"-"+i,maint:MAINT.has(c),t,c,d,lat,lon,v,va,km,dif,min,pous:!!pous,chien:!!chien,poi:poi.split("|"),nouv:NEWC.has(c),txt:HOOK[v].replace("{c}",c)}});
+P.forEach((p,i)=>{const t=TRC[i+1];if(!t)return;p.tr=t;p.lon=t.p[0];p.lat=t.p[1];p.km=Math.round(t.km*10)/10;let m=Math.round((p.km*24+15+(p.dif===3?20:p.dif===4?40:0))/5)*5;p.min=Math.min(240,Math.max(40,m))});
 const SPEC=[{k:"Argent",n:"Veilleur d’Argent",need:15,c:"#9AA6B4"},{k:"Or",n:"Veilleur d’Or",need:30,c:"#C9971F"},{k:"Diamant",n:"Veilleur de Diamant",need:50,c:"#5DB3CF"},{k:"Rubis",n:"Veilleur de Rubis",need:100,c:"#B81E34"}];
 const nDone=()=>Object.keys(S.done).filter(id=>P.find(p=>p.id===id)).length;
 function unlocked(){const s=new Set();Object.keys(S.done).forEach(id=>{const p=P.find(x=>x.id===id);if(p)s.add(p.v)});SPEC.forEach(x=>{if(nDone()>=x.need)s.add(x.k)});return s}
@@ -681,7 +684,7 @@ function pisteHTML(p){if(p.maint)return maintHTML(p);const dn=S.done[p.id],fv=!!
  <p>${esc(p.txt)}</p>
  ${p.v==="Ombra"?`<div class="box" style="background:#26272E;color:#fff;border-color:#26272E"><b>Piste experte</b><p style="margin:4px 0 0;opacity:.9">Dénivelé important, passages exposés. Déconseillée aux moins de 12 ans. Vérifiez la météo avant de partir.</p></div>`:""}
  <div class="box"><b>À découvrir en chemin</b><ul style="margin:6px 0 0;padding-left:20px">${p.poi.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
- <div class="box"><b>Départ</b><p class="meta" style="margin:4px 0 0">${esc(p.c)} (${esc(p.d)}).</p><p class="meta" style="margin:6px 0 0">Tracé sur chemins, ruelles et voies vertes, sans route départementale ni traversée.</p></div>
+ <div class="box"><b>Départ</b><p class="meta" style="margin:4px 0 0">${p.tr?esc(p.tr.pn)+" · "+esc(p.c)+" ("+esc(p.d)+")":esc(p.c)+" ("+esc(p.d)+")."}</p>${p.tr?`<div id="trmap" style="height:210px;border-radius:12px;margin-top:10px;overflow:hidden" role="img" aria-label="Carte du tracé de la boucle"></div><p class="meta" style="margin:6px 0 0">Boucle de ${p.km.toLocaleString("fr-FR")} km au départ du parking. Tracé en cours de repérage sur le terrain.</p>`:`<p class="meta" style="margin:6px 0 0">Tracé sur chemins, ruelles et voies vertes, sans route départementale ni traversée.</p>`}</div>
  <div class="box"><b>Avant de partir</b><ol class="how"><li>Téléchargez la piste pour jouer sans réseau.</li><li>Un adulte accompagne toujours les enfants.</li><li>Restez sur les chemins et respectez les lieux.</li></ol></div>
  ${dn?`<p class="done">✓ Camin fait le ${fmtD(dn.date)}</p><button class="btn blue full" data-souv="${p.id}">Voir mon souvenir</button>`:(isOpen(p)?`<button class="btn blue full" data-start="${p.id}">Commencer la piste</button>`:`<div class="box blue" style="margin:0"><b>Ouverture prochaine</b><p class="meta" style="margin:4px 0 0">Notre équipe repère ce camin sur le terrain. Ajoutez-le à vos favoris : il apparaîtra dans les Nouveautés dès son ouverture.</p></div>`)}
  ${S.dl[p.id]?`<button class="btn alt full" style="margin-top:8px" data-undl="${p.id}">✓ Carte téléchargée · retirer</button>`:`<button class="btn alt full" style="margin-top:8px" data-dl="${p.id}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-4px;margin-right:6px"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger la carte</button>`}
@@ -691,13 +694,13 @@ const starsHTML=(n)=>`<div class="stars" id="stars" data-val="${n||0}" role="rad
 let G=null;
 const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const DIRS=["Nord","Est","Sud","Ouest"];
-function stepsFor(p){return p.poi.map((poi,k)=>{const h=hsh(p.id+k),type=["number","choice","direction"][k%3];
+function stepsFor(p){return (p.tr?p.tr.s.map(x=>x[0]):p.poi).map((poi,k)=>{const h=hsh(p.id+k),type=["number","choice","direction"][k%3];
  if(type==="number")return {poi,type,q:`Depuis le point d’observation, comptez les fenêtres, arches ou ouvertures visibles sur cet élément. Combien en voyez-vous ?`,ans:2+h%6,hint:"les petites lucarnes comptent aussi"};
  if(type==="choice")return {poi,type,q:"De quel matériau cet élément est-il principalement fait ?",opts:["Pierre","Brique","Bois"],ans:h%3,hint:null};
  return {poi,type,q:"Placez-vous face à cet élément. Dans quelle direction regardez-vous ?",ans:h%4,hint:"le soleil se lève à l’Est"}})}
 const ansTxt=(s)=>s.type==="number"?String(s.ans):s.type==="choice"?s.opts[s.ans]:DIRS[s.ans];
 const WARN=["Trottoir étroit : tenez les plus petits par la main.","Passage piéton à utiliser pour traverser la rue du village.","Pont : restez du côté du parapet.","Berge non protégée : restez bien sur le chemin.","Escaliers glissants par temps de pluie.","Chemin partagé avec les vélos : marchez à droite.","Pente raide sur quelques mètres : descendez doucement.","Rond-point à contourner par les passages piétons."];
-const legM=k=>k?150+hsh(G.p.id+(k-1))%350:120;
+const legM=k=>G.p.tr&&G.p.tr.d[k]!=null?G.p.tr.d[k]:(k?150+hsh(G.p.id+(k-1))%350:120);
 function legWarn(k){const h=hsh(G.p.id+"w"+k);const a=[WARN[h%WARN.length]];if(h%3===0)a.push(WARN[(h>>3)%WARN.length]);return [...new Set(a)]}
 function stepPts(){const n=G.steps.length,pts=[[50,92]];for(let k=0;k<n;k++){const ang=Math.PI*0.65+k/(n)*Math.PI*1.7,r=34+(hsh(G.p.id+k)%10);pts.push([50+Math.cos(ang)*r*1.15,52+Math.sin(ang)*r*.9])}return pts}
 function gems(){const c=V[G.p.v].c;return G.steps.map((_,k)=>`<button class="gem ${k===G.i&&G.mode==="q"?"cur":G.ans[k]!=null?"ok":""}" style="--c:${c}" ${G.arr[k]&&!G.queue?`data-gostep="${k}"`:"disabled"} aria-label="Étape ${k+1}"></button>`).join("")}
@@ -995,7 +998,7 @@ function motHTML(){const w=wordOf(0),mon=new Date(Date.UTC(2026,0,5)+weekIdx()*6
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600)}
 function go(v){document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
  if(v==="carte"){renderCarte();if(map)setTimeout(()=>map.invalidateSize(),50)}if(v==="pistes")renderPistes();if(v==="news")renderNews();if(v==="compte")renderCompte();window.scrollTo(0,0);try{history.replaceState(null,"","#"+v)}catch(e){}}
-const openPiste=p=>openSheet(p.t,pisteHTML(p),tintOf(p.v));
+let trMap=null;const openPiste=p=>{openSheet(p.t,pisteHTML(p),tintOf(p.v));if(trMap){try{trMap.remove()}catch(e){}trMap=null}if(!p.tr||typeof L==="undefined")return;setTimeout(()=>{const el=document.getElementById("trmap");if(!el)return;trMap=L.map(el,{zoomControl:false,attributionControl:false});L.tileLayer("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}",{maxZoom:18}).addTo(trMap);const ln=L.polyline(p.tr.g.map(q=>[q[1],q[0]]),{color:V[p.v].c,weight:4,opacity:.9}).addTo(trMap);L.marker([p.lat,p.lon],{icon:L.divIcon({html:'<b style="display:block;background:#17324D;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font:700 13px system-ui">P</b>',className:"",iconSize:[24,24],iconAnchor:[12,12]})}).addTo(trMap);trMap.fitBounds(ln.getBounds(),{padding:[14,14]})},80)};
 
 document.addEventListener("click",e=>{const t=e.target.closest("button,.pin");if(!t)return;
  if(t.classList.contains("tab"))return go(t.dataset.v);if(t.dataset.goto)return go(t.dataset.goto);
