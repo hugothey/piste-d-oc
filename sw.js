@@ -1,5 +1,5 @@
 /* Piste d’Òc — service worker : appli disponible sans réseau + tuiles IGN gardées */
-const VERSION = "pistedoc-v7";
+const VERSION = "pistedoc-v8";
 const APP = ["./", "index.html", "manifest.webmanifest", "traces.js", "icons/icon-192.png", "icons/icon-512.png",
 "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"];
 const TUILES = "pistedoc-tuiles"; // cartes vues en ligne (limitées)
