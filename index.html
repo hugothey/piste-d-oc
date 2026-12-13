@@ -238,7 +238,8 @@ textarea{min-height:130px;resize:vertical}.field{height:48px}
 .wl{margin:6px 0 0;padding-left:18px;color:var(--terre);font-size:.88em}
 .nav-head{margin:4px 0 10px}.nav-head b{font-family:Fraunces,Georgia,serif;font-size:1.2em}
 .nmapw{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.nmap{display:block;width:100%;height:auto}
-.ndist{position:absolute;left:10px;top:10px;background:#fff;border-radius:10px;padding:4px 10px;font-weight:700;color:var(--bleu);box-shadow:0 2px 8px rgba(23,50,77,.15)}
+.navmap{height:340px;width:100%;background:#E8EEF2}.navctl{display:flex;flex-direction:column;gap:6px}.navp{display:block;background:#17324D;color:#fff;border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font:700 13px system-ui}.hexm.cur svg{filter:drop-shadow(0 0 6px rgba(47,125,209,.7));animation:hexp 1.4s ease-in-out infinite}@keyframes hexp{50%{transform:scale(1.12)}}
+.ndist{position:absolute;z-index:500;left:10px;top:10px;background:#fff;border-radius:10px;padding:4px 10px;font-weight:700;color:var(--bleu);box-shadow:0 2px 8px rgba(23,50,77,.15)}
 .gps{display:flex;gap:8px;align-items:center;font-size:.82em;color:var(--soft);margin:8px 0}.live{width:10px;height:10px;border-radius:5px;background:#2E9B4F;flex:none;box-shadow:0 0 0 3px #2E9B4F33}
 .warn{background:#FFF6EE;border:1px solid #F1D3BE;border-radius:14px;padding:12px}.warn b{color:var(--terre)}.warn ul{margin:6px 0 0;padding-left:20px}
 .pbar.one{grid-template-columns:1fr}.pbar .btn.blue:disabled{background:#C9D6E0;color:#fff;opacity:1}
@@ -308,7 +309,7 @@ textarea{min-height:130px;resize:vertical}.field{height:48px}
 .acc{text-align:left;max-height:92vh;overflow:auto}.acc h2,.acc>p{text-align:center}.acc .field{margin-top:4px}
 .accage{border:0;margin:12px 0 0;padding:0;display:grid;gap:6px}.accage label,.accpar{display:flex;gap:8px;align-items:center;font-size:.95em}
 .accpar{margin-top:10px;align-items:flex-start;background:#FFF7E6;border-radius:10px;padding:10px}.accerr{color:var(--terre);font-weight:700;min-height:1.2em;margin:10px 0}
-.mapsearch{z-index:1300}.mapsw{background:#fff;border:2px solid rgba(0,0,0,.2);border-radius:10px;padding:6px 10px;font:600 13px Inter,system-ui,sans-serif;color:#17324D;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.mapsearch{z-index:1150}.mapsw{background:#fff;border:2px solid rgba(0,0,0,.2);border-radius:10px;padding:6px 10px;font:600 13px Inter,system-ui,sans-serif;color:#17324D;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .legal h3{font-size:1.05em;margin:16px 0 4px}.legal p,.legal li{font-size:.95em;line-height:1.5}.legal ul{padding-left:18px}.acc .legal{max-height:60vh;overflow:auto;margin-bottom:12px}
 .onbdots{display:flex;gap:6px;justify-content:center;margin:0 0 16px}.onbdots span{width:8px;height:8px;border-radius:4px;background:#D8DEE5}.onbdots span.on{width:22px;background:var(--bleu)}
 .packrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.packrow .btn{min-height:40px;padding:0 14px;font-size:.9em}
@@ -602,6 +603,7 @@ ICON.q='<text x="12" y="17.5" text-anchor="middle" font-size="16" font-weight="7
 P.forEach((p,i)=>{p.v0=p.v;p.r=RARS[i]||"c";p.v=TIER[p.r].v;p.txt=p.txt.split(p.v0).join("le Veilleur").replace(/^le /,"Le ");p.va="Veilleur mystère"});
 const D=p=>S.done[p.id]?p.v:"?";
 P.forEach((p,i)=>{const t=TRC[i+1];if(!t)return;p.tr=t;p.lon=t.p[0];p.lat=t.p[1];p.km=Math.round(t.km*10)/10;let m=Math.round((p.km*24+15+(p.dif===3?20:p.dif===4?40:0))/5)*5;p.min=Math.min(240,Math.max(40,m))});
+const DONE=new Set(["La Romieu", "Lectoure", "Auvillar", "Moissac", "Cabrerets", "Cahors", "Bruniquel", "Saint-Antonin-Noble-Val", "Najac", "Puycelsi", "Castelnau-de-Montmiral", "Cordes-sur-Ciel", "Lauzerte", "Beaumont-de-Lomagne"]);P.splice(0,P.length,...P.filter(p=>DONE.has(p.c)));
 const SPEC=[];
 const nDone=()=>Object.keys(S.done).filter(id=>P.find(p=>p.id===id)).length;
 function unlocked(){const s=new Set();Object.keys(S.done).forEach(id=>{const p=P.find(x=>x.id===id);if(p)s.add(p.v)});SPEC.forEach(x=>{if(nDone()>=x.need)s.add(x.k)});return s}
@@ -761,7 +763,7 @@ function setHome(n,lat,lon){S.homeLoc={n,lat,lon};save();PICK=false;closeSheet()
 function nearestName(lat,lon){let b=null,bd=1e9;PLACES.slice(0,OCC).forEach(([n,la,lo])=>{const d=hav(lat,lon,la,lo);if(d<bd){bd=d;b=n}});return bd<8?b:`Près de ${b}`}
 
 function openSheet(title,html,tint,lock){$("#sheet").dataset.lock=lock?"1":"";$("#closeSheet").hidden=!!lock;$("#sheetTitle").textContent=title;$("#sheetBody").innerHTML=html;const pn=$(".panel");pn.classList.toggle("tinted",!!tint);pn.style.setProperty("--tint",tint||"#fff");$("#sheet").classList.add("on");$("#closeSheet").focus()}
-const closeSheet=(force)=>{const pn=$(".panel");if(pn)pn.classList.remove("full");if($("#sheet").dataset.lock==="1"&&!force)return;$("#sheet").dataset.lock="";$("#closeSheet").hidden=false;$("#sheet").classList.remove("on")};
+const closeSheet=(force)=>{const pn=$(".panel");if(pn)pn.classList.remove("full");if($("#sheet").dataset.lock==="1"&&!force)return;stopWatch();$("#sheet").dataset.lock="";$("#closeSheet").hidden=false;$("#sheet").classList.remove("on")};
 const tintOf=v=>`color-mix(in srgb, ${V[v].c} 16%, #fff)`;
 function filtersHTML(){const deps=[...new Set(P.map(p=>p.d))].sort();const ch=(k,val,lab,on)=>`<button class="chip" data-f="${k}" data-val="${val}" aria-pressed="${on}">${lab}</button>`;
  return `<div class="pbody"><label class="sw" style="border-top:1px solid var(--line)"><span>${SV.heart(true).replace("<svg ",'<svg style="width:20px;height:20px;vertical-align:-4px;margin-right:6px" ')}Seulement mes favoris</span><input type="checkbox" data-sw="fav" ${F.fav?"checked":""}></label>
@@ -805,18 +807,49 @@ function stepsFor(p){return (p.tr?p.tr.s.map(x=>x[0]):p.poi).map((poi,k)=>{const
 const ansTxt=(s)=>s.type==="number"?String(s.ans):s.type==="choice"?s.opts[s.ans]:DIRS[s.ans];
 const WARN=["Trottoir étroit : tenez les plus petits par la main.","Passage piéton à utiliser pour traverser la rue du village.","Pont : restez du côté du parapet.","Berge non protégée : restez bien sur le chemin.","Escaliers glissants par temps de pluie.","Chemin partagé avec les vélos : marchez à droite.","Pente raide sur quelques mètres : descendez doucement.","Rond-point à contourner par les passages piétons."];
 const legM=k=>G.p.tr&&G.p.tr.d[k]!=null?G.p.tr.d[k]:(k?150+hsh(G.p.id+(k-1))%350:120);
-function legWarn(k){const h=hsh(G.p.id+"w"+k);const a=[WARN[h%WARN.length]];if(h%3===0)a.push(WARN[(h>>3)%WARN.length]);return [...new Set(a)]}
+function legWarn(k){const h=hsh(G.p.id+"w"+k);const a=[WARN[h%WARN.length]];if(h%3===0)a.push(WARN[(h>>>3)%WARN.length]);return [...new Set(a)]}
 function stepPts(){const n=G.steps.length,pts=[[50,92]];for(let k=0;k<n;k++){const ang=Math.PI*0.65+k/(n)*Math.PI*1.7,r=34+(hsh(G.p.id+k)%10);pts.push([50+Math.cos(ang)*r*1.15,52+Math.sin(ang)*r*.9])}return pts}
 function gems(){const c=V[D(G.p)].c;return G.steps.map((_,k)=>`<button class="gem ${k===G.i&&G.mode==="q"?"cur":G.ans[k]!=null?"ok":""}" style="--c:${c}" ${G.arr[k]&&!G.queue?`data-gostep="${k}"`:"disabled"} aria-label="Étape ${k+1}"></button>`).join("")}
-const HELP=`<div class="helpbar"><button class="linkb" data-report="1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-4px;margin-right:4px"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>Signaler un problème</button><a class="sos" href="tel:112" aria-label="Appeler le 112">Appeler le 112</a></div>`;
-function navHTML(){const p=G.p,c=V[D(p)].c,k=G.i,target=G.steps[k],pts=stepPts(),from=pts[k],to=pts[k+1],t=G.t||0,u=[from[0]+(to[0]-from[0])*t,from[1]+(to[1]-from[1])*t],dist=Math.round(legM(k)*(1-t)),arrived=dist<=25,back=G.arr[k];
+const HELP=`<div class="helpbar"><button class="linkb" data-report="1"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-4px;margin-right:4px"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>Signaler un problème</button></div>`;
+/* Navigation réelle : carte IGN détaillée + position GPS du téléphone en direct */
+const NAV={map:null,me:null,accC:null,pos:null,acc:null,watch:null,follow:true,err:null};
+const NAVW=(l,f)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=${f}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
+const havM=(a,b)=>{const R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+function navTarget(){const p=G&&G.p;if(!p||!p.tr||!p.tr.s||!p.tr.s[G.i])return null;const s=p.tr.s[G.i];return [s[2],s[1]]}
+function navReal(){return !!(navTarget()&&typeof L!=="undefined")}
+function navDist(){const t=navTarget();if(!t)return null;if(TEST&&(G.t||0)>0)return Math.round(legM(G.i)*(1-G.t));if(NAV.pos)return Math.round(havM(NAV.pos,t));return null}
+const navArr=d=>d!=null&&d<=Math.max(25,Math.min(NAV.acc||0,40));
+function startWatch(){if(NAV.watch!=null||!("geolocation" in navigator))return;try{NAV.watch=navigator.geolocation.watchPosition(pp=>{NAV.err=null;NAV.pos=[pp.coords.latitude,pp.coords.longitude];NAV.acc=pp.coords.accuracy;onPos()},e=>{NAV.err=e.code;updDist()},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}catch(e){}}
+function stopWatch(){if(NAV.watch!=null){try{navigator.geolocation.clearWatch(NAV.watch)}catch(e){}NAV.watch=null}if(NAV.map){try{NAV.map.remove()}catch(e){}NAV.map=null}}
+function hexIcon(n,fill,stroke,txt,big){const s=big?38:28;return L.divIcon({className:"hexm"+(big?" cur":""),iconSize:[s,s],iconAnchor:[s/2,s/2],html:`<svg viewBox="0 0 24 24" width="${s}" height="${s}"><polygon points="12,1 22,6.5 22,17.5 12,23 2,17.5 2,6.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="${txt}" font-family="Inter,system-ui,sans-serif">${n}</text></svg>`})}
+function initNav(){const el=document.getElementById("navmap");if(!el||typeof L==="undefined")return;if(NAV.map){try{NAV.map.remove()}catch(e){}}NAV.me=null;NAV.accC=null;
+ const p=G.p,k=G.i,c=V[D(p)].c,t=navTarget();
+ const m=L.map(el,{zoomControl:false,attributionControl:false,maxZoom:20,tap:true});L.control.zoom({position:"bottomright"}).addTo(m);
+ const plan=L.tileLayer(NAVW("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2","image/png"),{maxNativeZoom:18,maxZoom:20}).addTo(m);
+ const photo=L.tileLayer(NAVW("ORTHOIMAGERY.ORTHOPHOTOS","image/jpeg"),{maxNativeZoom:19,maxZoom:20});
+ if(p.tr.g)L.polyline(p.tr.g.map(q=>[q[1],q[0]]),{color:c,weight:5,opacity:.85}).addTo(m);
+ L.marker([p.lat,p.lon],{icon:L.divIcon({className:"",iconSize:[24,24],iconAnchor:[12,12],html:'<b class="navp">P</b>'})}).addTo(m);
+ p.tr.s.forEach((s,j)=>{if(j>=G.steps.length)return;const done=j<k||G.arr[j],cur=j===k;L.marker([s[2],s[1]],{icon:hexIcon(j+1,cur?"#fff":done?c:"#E2DDD2",c,cur?c:"#fff",cur),zIndexOffset:cur?1000:0}).addTo(m)});
+ const Ctl=L.Control.extend({onAdd(){const d=L.DomUtil.create("div","navctl");d.innerHTML='<button type="button" class="mapsw" data-navme="1">Me recentrer</button><button type="button" class="mapsw" data-navlayer="1">Photos</button>';L.DomEvent.disableClickPropagation(d);
+  d.querySelector("[data-navme]").onclick=()=>{NAV.follow=true;if(NAV.pos&&t)m.fitBounds([NAV.pos,t],{padding:[40,40],maxZoom:18});else if(NAV.pos)m.setView(NAV.pos,18)};
+  d.querySelector("[data-navlayer]").onclick=e=>{const b=e.currentTarget;if(m.hasLayer(photo)){m.removeLayer(photo);plan.addTo(m);b.textContent="Photos"}else{m.removeLayer(plan);photo.addTo(m);b.textContent="Plan"}};return d}});
+ new Ctl({position:"topright"}).addTo(m);
+ m.on("dragstart",()=>{NAV.follow=false});
+ if(NAV.pos&&t)m.fitBounds([NAV.pos,t],{padding:[40,40],maxZoom:18});else m.setView(t,17);
+ NAV.map=m;[60,350,800].forEach(ms=>setTimeout(()=>{if(NAV.map===m)m.invalidateSize()},ms));startWatch();onPos(true)}
+function onPos(init){if(!G||G.mode!=="nav")return;if(NAV.map&&NAV.pos){if(!NAV.me){NAV.accC=L.circle(NAV.pos,{radius:NAV.acc||10,color:"#2F7DD1",weight:1,fillOpacity:.12,interactive:false}).addTo(NAV.map);NAV.me=L.circleMarker(NAV.pos,{radius:8,color:"#fff",weight:3,fillColor:"#2F7DD1",fillOpacity:1}).addTo(NAV.map);const t=navTarget();if(t){NAV.map.fitBounds([NAV.pos,t],{padding:[40,40],maxZoom:18});init=true}}else{NAV.me.setLatLng(NAV.pos);NAV.accC.setLatLng(NAV.pos).setRadius(NAV.acc||10)}if(NAV.follow&&!init)NAV.map.panTo(NAV.pos,{animate:true})}updDist()}
+function updDist(){const el=document.getElementById("ndist");if(!el||!G)return;const d=navDist();
+ el.textContent=navArr(d)?"Vous êtes arrivés":d!=null?(d>=1000?(d/1000).toLocaleString("fr-FR",{maximumFractionDigits:1})+" km":d+" m"):NAV.err===1?"GPS refusé":"Recherche GPS…";
+ const g=document.getElementById("gpsmsg");if(g)g.textContent=NAV.err===1?"Autorisez la localisation dans les réglages du téléphone pour suivre votre position.":NAV.pos?`Position GPS en direct (précision ± ${Math.round(NAV.acc||0)} m). La question s’ouvre une fois sur place.`:"Recherche de votre position GPS…";
+ if(navArr(d)&&!G.arr[G.i]&&!document.querySelector("[data-openq]"))drawStep()}
+function navHTML(){const p=G.p,c=V[D(p)].c,k=G.i,target=G.steps[k],pts=stepPts(),from=pts[k],to=pts[k+1],t=G.t||0,u=[from[0]+(to[0]-from[0])*t,from[1]+(to[1]-from[1])*t],real=navReal(),dist=real?navDist():Math.round(legM(k)*(1-t)),arrived=real?navArr(dist):dist<=25,back=G.arr[k];
  const svg=`<svg viewBox="0 0 100 100" class="nmap" role="img" aria-label="Plan de la piste"><rect width="100" height="100" fill="#F7F5F0"/><path d="M0 70 C20 62 35 80 55 72 S85 60 100 66" stroke="#D6E7F1" stroke-width="6" fill="none"/><polyline points="${pts.map(q=>q.join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2 2" opacity=".6"/>
  ${pts.map((q,j)=>j===0?`<rect x="${q[0]-2.5}" y="${q[1]-2.5}" width="5" height="5" rx="1" fill="#17324D"/>`:`<polygon points="${q[0]},${q[1]-4} ${q[0]+3.5},${q[1]-2} ${q[0]+3.5},${q[1]+2} ${q[0]},${q[1]+4} ${q[0]-3.5},${q[1]+2} ${q[0]-3.5},${q[1]-2}" fill="${j-1<k||G.arr[j-1]?c:j-1===k?"#fff":"#E2DDD2"}" stroke="${c}" stroke-width="${j-1===k?1.4:.6}"/><text x="${q[0]}" y="${q[1]+1.3}" font-size="3.6" text-anchor="middle" fill="${j-1===k?c:"#fff"}" font-weight="700">${j}</text>`).join("")}
  <circle cx="${u[0]}" cy="${u[1]}" r="5" fill="#3B7EA1" opacity=".2"/><circle cx="${u[0]}" cy="${u[1]}" r="2.4" fill="#3B7EA1" stroke="#fff" stroke-width="1"/></svg>`;
  return `<div class="play"><div class="prog"><div class="dots">${gems()}</div><span class="meta">${back?`Étape ${k+1} sur ${G.steps.length}`:`Vers l’étape ${k+1}`}</span></div>
  <div class="nav-head"><b>${back?"Vous êtes au point":k?`Vers l’étape ${k+1}`:"Rendez-vous au point de départ"}</b><div class="meta">${esc(target.poi)}</div></div>
- <div class="nmapw">${svg}<div class="ndist">${back||arrived?"Vous êtes arrivés":`${dist} m`}</div></div>
- <p class="gps"><span class="live"></span>Suivez le tracé jusqu’au point : la question s’ouvre une fois sur place.</p>
+ <div class="nmapw">${real?`<div id="navmap" class="navmap" role="img" aria-label="Carte détaillée avec votre position"></div>`:svg}<div class="ndist" id="ndist">${back||arrived?"Vous êtes arrivés":dist!=null?`${dist} m`:"Recherche GPS…"}</div></div>
+ <p class="gps"><span class="live"></span><span id="gpsmsg">${real?"Recherche de votre position GPS…":"Suivez le tracé jusqu’au point : la question s’ouvre une fois sur place."}</span></p>
  ${back?"":`<div class="warn"><b>Prudence sur ce trajet</b><ul>${legWarn(k).map(w=>`<li>${w}</li>`).join("")}</ul></div>`}</div>
  <div class="pbar one">${back||arrived?`<button class="btn blue" data-openq="1">${back?"Revenir à la question":`Ouvrir la question ${k+1}`}</button>`:`<button class="btn blue" disabled>Question ${k+1} : approchez-vous du point</button>${TEST?`<button class="linkb" data-walk="1">Simuler la marche (mode test)</button>`:""}`}${HELP}</div>`}
 function stepHTML(){const p=G.p,s=G.steps[G.i],a=G.ans[G.i],n=G.steps.length,c=V[D(p)].c,last=G.i===n-1;
@@ -845,8 +878,8 @@ function check(){G.checks++;G.queue=null;G.review=false;const wrong=G.steps.filt
  G.mode="res";$("#sheetBody").innerHTML=resultHTML();$(".panel").scrollTop=0}
 let walkT=null;
 function openReport(){if($("#repov"))return;document.body.insertAdjacentHTML("beforeend",`<div id="repov" class="repov" role="dialog" aria-modal="true" aria-labelledby="rtitle"><div class="repbox"><h2 id="rtitle">Signaler un problème</h2><p class="meta">${G?`${esc(G.p.t)} · étape ${G.i+1}`:""}</p><label class="lab" for="rtype">Type de problème</label><select id="rtype" class="field"><option value="">Choisir…</option><option>Danger sur le trajet</option><option>Élément disparu ou modifié</option><option>Cache abîmée ou vide</option><option>Erreur dans une question</option><option>Autre</option></select><label class="lab" for="rtext" style="display:block;margin-top:10px">Précisions (facultatif)</label><textarea id="rtext" maxlength="600" style="min-height:90px"></textarea><p id="rerr" role="alert" style="color:var(--terre);font-weight:700;margin:4px 0 0"></p><div class="row" style="margin-top:10px"><button class="btn alt" data-repclose="1" style="flex:1">Annuler</button><button class="btn blue" data-repsend="1" style="flex:1.4">Envoyer</button></div><p class="meta" style="margin:8px 0 0">Votre messagerie s’ouvre pour envoyer le signalement à l’équipe. En cas de danger immédiat, appelez le 112.</p></div></div>`);$("#rtype").focus()}
-function startGame(p){clearInterval(walkT);G={p,steps:stepsFor(p),i:0,ans:[],arr:[],mode:"nav",t:0,checks:0,queue:null,review:false};openSheet(p.t,navHTML(),tintOf(D(p)));$(".panel").classList.add("full")}
-const drawStep=()=>{$("#sheetBody").innerHTML=G.mode==="nav"?navHTML():stepHTML();$(".panel").scrollTop=0};
+function startGame(p){clearInterval(walkT);G={p,steps:stepsFor(p),i:0,ans:[],arr:[],mode:"nav",t:0,checks:0,queue:null,review:false};openSheet(p.t,navHTML(),tintOf(D(p)));$(".panel").classList.add("full");if(navReal())setTimeout(initNav,0)}
+const drawStep=()=>{$("#sheetBody").innerHTML=G.mode==="nav"?navHTML():stepHTML();$(".panel").scrollTop=0;if(G.mode==="nav"&&navReal())setTimeout(initNav,0);else if(NAV.map){try{NAV.map.remove()}catch(e){}NAV.map=null}};
 function playHTML(p,title,joker){return `<div class="pbody" style="text-align:center"><img src="${img(D(p))}" alt="" style="width:110px;height:150px;object-fit:contain"><h3>${title||"Toutes les réponses sont justes !"}</h3>
  <div class="box" style="text-align:left;display:flex;gap:12px;align-items:center;background:#EAF6EE;border-color:#BFE3CB">${badge(D(p))}<div><b>Coordonnées de la cache</b><div class="code" style="font-size:1em;letter-spacing:.02em;margin:4px 0">${coords(p)}</div><p class="meta" style="margin:0">${joker?"Camin validé avec un joker.":"Bravo, toutes vos réponses sont justes."}</p></div></div>
  <button class="btn blue full" data-found="${p.id}">J’ai trouvé la cache</button><button class="btn alt full" style="margin-top:8px" id="quit">Quitter la piste</button>${HELP}</div>`}
@@ -1187,7 +1220,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,.pin");if
  if(t.dataset.opt&&G){G.ans[G.i]=+t.dataset.opt;return drawStep()}
  if(t.dataset.dir&&G){G.ans[G.i]=+t.dataset.dir;return drawStep()}
 
- if(t.dataset.walk&&G){clearInterval(walkT);walkT=setInterval(()=>{if(!G||G.mode!=="nav"||!$("#sheet").classList.contains("on")){clearInterval(walkT);return}G.t=Math.min(1,(G.t||0)+0.08);drawStep();if(G.t>=1)clearInterval(walkT)},250);return}
+ if(t.dataset.walk&&G){clearInterval(walkT);walkT=setInterval(()=>{if(!G||G.mode!=="nav"||!$("#sheet").classList.contains("on")){clearInterval(walkT);return}G.t=Math.min(1,(G.t||0)+0.08);if(navReal()){updDist();if(G.t>=1){clearInterval(walkT);drawStep()}}else{drawStep();if(G.t>=1)clearInterval(walkT)}},250);return}
  if(t.dataset.openq&&G){clearInterval(walkT);G.arr[G.i]=true;G.mode="q";return drawStep()}
  if(t.dataset.tomap&&G){G.mode="nav";G.t=1;return drawStep()}
  if(t.dataset.gostep&&G){if(G.queue)return;G.i=+t.dataset.gostep;G.mode="q";return drawStep()}
