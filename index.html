@@ -854,7 +854,7 @@ const havM=(a,b)=>{const R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])
 function navTarget(){const p=G&&G.p;if(p&&p.tr&&p.tr.f&&G.i>=G.steps.length)return [p.tr.f[2],p.tr.f[1]];if(!p||!p.tr||!p.tr.s||!p.tr.s[G.i])return null;const s=p.tr.s[G.i];return [s[2],s[1]]}
 const SIM={mult:10};
 function wpIdx(p){const tr=p.tr;if(tr._wi)return tr._wi;const g=(tr.g||[]).map(q=>[q[1],q[0]]),wps=[[tr.p?tr.p[1]:p.lat,tr.p?tr.p[0]:p.lon],...tr.s.map(x=>[x[2],x[1]])];if(tr.f)wps.push([tr.f[2],tr.f[1]]);
- const wi=[];let from=0;wps.forEach(w=>{let bi=from,bd=1e12;for(let i=from;i<g.length;i++){const d=havM(w,g[i]);if(d<bd){bd=d;bi=i}if(bd<=60&&d>bd+60)break}wi.push(bi);from=bi});return tr._wi={g,wps,wi}}
+ let wi=[];if(Array.isArray(tr.wi)&&tr.wi.length===wps.length&&tr.wi.every(i=>i>=0&&i<g.length))wi=tr.wi.slice();else{let from=0;wps.forEach(w=>{let bi=from,bd=1e12;for(let i=from;i<g.length;i++){const d=havM(w,g[i]);if(d<bd){bd=d;bi=i}if(bd<=60&&d>bd+60)break}wi.push(bi);from=bi})}return tr._wi={g,wps,wi}}
 function legT(){return G.i>=G.steps.length&&G.p.tr.f?wpIdx(G.p).wps.length-1:G.i+1}
 function simPath(){const W=wpIdx(G.p),t=legT(),dest=navTarget(),g=W.g;
  if(g.length<2||W.wi[t]==null){const st=NAV.sim&&NAV.pos?NAV.pos:W.wps[t-1]||dest;return {pts:[st,dest]}}
@@ -862,7 +862,7 @@ function simPath(){const W=wpIdx(G.p),t=legT(),dest=navTarget(),g=W.g;
  if(NAV.sim&&NAV.pos&&havM(NAV.pos,g[a])>8&&havM(NAV.pos,dest)>8){let bi=a,bd=1e12;for(let i=a;i<=b;i++){const d=havM(NAV.pos,g[i]);if(d<bd){bd=d;bi=i}}a=bi}
  const path=g.slice(a,b+1);return {pts:[...path,dest]}}
 function wpIdx(p){const tr=p.tr;if(tr._wi)return tr._wi;const g=(tr.g||[]).map(q=>[q[1],q[0]]),wps=[[tr.p?tr.p[1]:p.lat,tr.p?tr.p[0]:p.lon],...tr.s.map(x=>[x[2],x[1]])];if(tr.f)wps.push([tr.f[2],tr.f[1]]);
- const wi=[];let from=0;wps.forEach(w=>{let bi=from,bd=1e12;for(let i=from;i<g.length;i++){const d=havM(w,g[i]);if(d<bd){bd=d;bi=i}if(bd<=60&&d>bd+60)break}wi.push(bi);from=bi});return tr._wi={g,wps,wi}}
+ let wi=[];if(Array.isArray(tr.wi)&&tr.wi.length===wps.length&&tr.wi.every(i=>i>=0&&i<g.length))wi=tr.wi.slice();else{let from=0;wps.forEach(w=>{let bi=from,bd=1e12;for(let i=from;i<g.length;i++){const d=havM(w,g[i]);if(d<bd){bd=d;bi=i}if(bd<=60&&d>bd+60)break}wi.push(bi);from=bi})}return tr._wi={g,wps,wi}}
 function legT(){return G.i>=G.steps.length&&G.p.tr.f?wpIdx(G.p).wps.length-1:G.i+1}
 function simPath(){const p=G.p,tr=p.tr,dest=navTarget(),k=G.i;let st=NAV.sim&&NAV.pos?NAV.pos:null;
  if(!st)st=k===0?[tr.p?tr.p[1]:p.lat,tr.p?tr.p[0]:p.lon]:(tr.s[k-1]?[tr.s[k-1][2],tr.s[k-1][1]]:dest);
