@@ -567,7 +567,7 @@ const RAW=[
 ["Les rangs de vigne","Gaillac","Tarn",43.902,1.897,"Sève","Sève des Vignes",4.2,1,1,1,"Abbaye Saint-Michel|Parc de Foucaud|Vignoble|Quais du Tarn"],
 ["Les chênes qui se souviennent","Castelnau-de-Montmiral","Tarn",44.034,1.822,"Sylve","Sylve des Chênaies",5.1,2,0,1,"Bastide de Castelnau|Forêt de la Grésigne|Chênes remarquables"],
 ["La presqu’île du prieuré","Ambialet","Tarn",43.943,2.384,"Rive","Rive des Méandres",2.8,2,0,1,"Méandre du Tarn|Prieuré sur la presqu’île|Village"],
-["Le conservatoire des pommes","Puycelsi","Tarn",44.002,1.712,"Sève","Sève des Vergers",2.4,1,1,1,"Village fortifié|Conservatoire de variétés fruitières|Chemin de ronde"],
+["Le cochon des remparts","Puycelsi","Tarn",44.002,1.712,"Sève","Sève des Vergers",1,1,1,1,"Village fortifié|Chapelle Saint-Roch|Tour de la Prison|Église Saint-Corneille"],
 /* Tarn-et-Garonne */
 ["Le cloître aux chapiteaux","Moissac","Tarn-et-Garonne",44.105,1.085,"Mosa","Mosa des Sculpteurs",3.0,1,1,1,"Abbaye Saint-Pierre et son cloître|Tympan roman|Pont-canal du Cacor|Canal de Garonne"],
 ["La halle ronde","Auvillar","Tarn-et-Garonne",44.069,0.902,"Mosa","Mosa des Faïences",2.0,1,1,1,"Halle ronde|Musée de la faïence|Port sur la Garonne|Chemin de Saint-Jacques"],
@@ -575,13 +575,24 @@ const RAW=[
 ["Le roc au-dessus des gorges","Saint-Antonin-Noble-Val","Tarn-et-Garonne",44.152,1.756,"Rive","Rive des Gorges",3.6,2,0,1,"Maison romane|Halle|Roc d’Anglars|Bords de l’Aveyron"],
 ["Le jeu de l’oie du pèlerin","Lauzerte","Tarn-et-Garonne",44.256,1.140,"Relais","Relais du Chemin",2.2,1,1,1,"Place des Cornières|Jardin du pèlerin (jeu de l’oie géant)|Ville perchée|Chemin de Saint-Jacques"],
 ["Les chapeliers du Quercy","Caussade","Tarn-et-Garonne",44.161,1.536,"Rivet","Rivet des Chapeliers",2.4,1,1,1,"Histoire de la chapellerie|Maisons anciennes|Église Notre-Dame"],
-["Le théorème de Fermat","Beaumont-de-Lomagne","Tarn-et-Garonne",43.883,0.989,"Nova","Nova des Mathématiques",2.6,1,1,1,"Maison natale de Pierre de Fermat|Halle de la bastide|Tradition de l’ail blanc"]
+["Le théorème de Fermat","Beaumont-de-Lomagne","Tarn-et-Garonne",43.883,0.989,"Nova","Nova des Mathématiques",2.6,1,1,1,"Maison natale de Pierre de Fermat|Halle de la bastide|Tradition de l’ail blanc"],
+/* Camins ajoutés après le repérage de décembre 2026 */
+["Le cardinal des papes","Montpezat-de-Quercy","Tarn-et-Garonne",44.24069,1.47722,"Écho","Écho du Cardinal",1.9,1,1,1,"Collégiale Saint-Martin|Porte fortifiée|Maisons à couverts|Jardin du presbytère"],
+["Le village en rond","Sarrant","Gers",43.77418,0.92762,"Font","Font du Vigan",0.9,1,1,1,"Tour-porte|Église Saint-Vincent|Jardin médiéval|Ancienne école"],
+["La bastide au bord de l’eau","Solomiac","Gers",43.80554,0.89754,"Rive","Rive du Moulin",1.8,1,1,1,"Halle du XIVe siècle|Moulin et vannes|Bord de l’eau|Ancienne école"],
+["Les bornes de la bastide","Cologne","Gers",43.72173,0.9774,"Silex","Silex des Bastides",1.1,1,1,1,"Halle et mesure à grains|Lavoir|Circuit des bornes"],
+["La grande halle","Grenade","Haute-Garonne",43.77049,1.29545,"Rivet","Rivet de la Halle",1.9,1,1,1,"Halle carrée|Église Notre-Dame|Maisons de la bastide"],
+["Le moulin sur l’Aveyron","Varen","Tarn-et-Garonne",44.1573,1.893,"Rive","Rive du Prieuré",1.4,1,1,1,"Fontaine romane|Moulin sur l’Aveyron|Prieuré Saint-Pierre|Rue aux arcs"],
+["Le château sur l’éperon","Penne","Tarn",44.07567,1.73324,"Zéphyr","Zéphyr des Ruines",2.6,2,0,1,"Ruines du château|Passerelle|Maisons à colombages|Tour de l’horloge"],
+["Le pays de la truffe noire","Lalbenque","Lot",44.33782,1.54781,"Sève","Sève des Truffes",4.1,2,1,1,"Terrasses de Saint-Quirin|Statue du trufficulteur|Pigeonnier|Fresque"],
+["Le chemin creusé dans la falaise","Bouziès","Lot",44.48417,1.64397,"Rive","Rive du Lot",3.3,2,0,1,"Chemin de halage|Écluse de Ganil|Tunnel|Église"],
+["La maison des vins","Fronton","Haute-Garonne",43.83997,1.38964,"Sève","Sève des Vignes",4,1,1,1,"Château de Capdeville|Lavoir|Marché|Église"]
 ];
 
 const HOOK={Silex:"Silex veut lire l’histoire de {c} dans ses pierres.",Écho:"Écho entend des voix du passé à {c}. Aidez-le à retrouver leur histoire.",Strate:"Strate a trouvé des traces très anciennes autour de {c}. Menez l’enquête.",Rive:"Rive suit le fil de l’eau à {c} et a besoin de vos yeux.",Font:"Font cherche d’où vient l’eau qui coule à {c}.",Sylve:"Sylve veille sur les arbres et les jardins de {c}. Observez-les avec elle.",Trace:"Trace a repéré des habitants discrets autour de {c}. Ouvrez l’œil sans les déranger.",Braise:"Braise a perdu sa recette préférée quelque part à {c}.",Sève:"Sève compte les saisons dans les champs et les vergers de {c}.",Pastre:"Pastre attend le retour du troupeau près de {c}.",Rivet:"Rivet veut comprendre comment on travaillait à {c} autrefois.",Mosa:"Mosa a semé ses couleurs dans {c}. Retrouvez-les.",Tempo:"Tempo prépare la fête à {c} et a besoin d’un rythme.",Lenga:"Lenga a oublié des mots occitans à {c}. Chaque étape vous en rend un.",Zéphyr:"Zéphyr veut monter plus haut que tout le monde à {c}. Restez prudents !",Relais:"Relais suit un très vieux chemin qui passe par {c}.",Lune:"On raconte une légende à {c}. Lune veut savoir ce qui est vrai.",Nova:"Nova prépare une expérience à {c}. Suivez ses indices.",Ombra:"Ombra ne guide que les explorateurs aguerris. Bonnes chaussures, eau et prudence obligatoires."};
 const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const NEWC=new Set(["Lagrasse","Orlu","Oô","Blandas","Thuès-entre-Valls","Cazevieille","Mont Lozère","Toulouse"]);
-const MAINT=new Set([]);
+const MAINT=new Set(["Saint-Antonin-Noble-Val","Beaumont-de-Lomagne","Fronton"]);
 /* Camins ouverts au public (repérés sur le terrain). Ajoutez ici les identifiants au fur et à mesure. */
 const OPEN=new Set([]);
 const TEST=(()=>{try{if(/[?&]test=pdoc-hugo-17/.test(location.search))localStorage.setItem("pistedoc-test","1");if(/[?&]test=0/.test(location.search))localStorage.removeItem("pistedoc-test");return localStorage.getItem("pistedoc-test")==="1"}catch(e){return false}})();
@@ -592,7 +603,7 @@ const TRC=window.PDOC_TR||{};
 const P=RAW.map((r,i)=>{const [t,c,d,lat,lon,v,va,km,dif,pous,chien,poi]=r;let min=Math.round((km*24+15+(dif===3?20:dif===4?40:0))/5)*5;min=Math.min(240,Math.max(40,min));
  return {id:slug(c)+"-"+i,maint:MAINT.has(c),t,c,d,lat,lon,v,va,km,dif,min,pous:!!pous,chien:!!chien,poi:poi.split("|"),nouv:NEWC.has(c),txt:HOOK[v].replace("{c}",c)}});
 /* Raretés : c commune, r rare, e épique, l légendaire, m mythique (score d’effort : difficulté, distance, chemins, isolement) */
-const RARS="lrlelemcecrcrcccrerccecerccrcclmcceemcccrrrccrrcceeclcerlrrcrlrerrrerellecceeceeclmrrcecrcrrrccrrrcc";
+const RARS="lrlelemcecrcrcccrerccecerccrcclmcceemcccrrrccrrcceeclcerlrrcrlrerrrerellecceeceeclmrrcecrcrrrccrrrcccccccrerec";
 const TIER={c:{k:"commune",n:"Commune",v:"Argentat",h:"Les camins faciles d’accès, souvent en ville."},r:{k:"rare",n:"Rare",v:"Verdet",h:"Les villages accessibles, boucles tranquilles."},e:{k:"epique",n:"Épique",v:"Daurat",h:"Les villages perchés et les boucles plus longues."},l:{k:"legendaire",n:"Légendaire",v:"Blavet",h:"Les sites isolés et les vraies randonnées."},m:{k:"mythique",n:"Mythique",v:"Rogèt",h:"Les camins les plus reculés et les plus exigeants."}};
 const TORD=["c","r","e","l","m"];
 const EPI={Verdet:"Le Gardien des sentiers",Argentat:"Le Guetteur des villages",Blavet:"La Gardienne des hauteurs",Daurat:"Le Porteur de lumière","Rogèt":"Le Cœur d’Occitanie"};
@@ -603,7 +614,7 @@ ICON.q='<text x="12" y="17.5" text-anchor="middle" font-size="16" font-weight="7
 P.forEach((p,i)=>{p.v0=p.v;p.r=RARS[i]||"c";p.v=TIER[p.r].v;p.txt=p.txt.split(p.v0).join("le Veilleur").replace(/^le /,"Le ");p.va="Veilleur mystère"});
 const D=p=>S.done[p.id]?p.v:"?";
 P.forEach((p,i)=>{const t=TRC[i+1];if(!t)return;p.tr=t;p.lon=t.p[0];p.lat=t.p[1];p.km=Math.round(t.km*10)/10;let m=Math.round((p.km*24+15+(p.dif===3?20:p.dif===4?40:0))/5)*5;p.min=Math.min(240,Math.max(40,m))});
-const DONE=new Set(["La Romieu", "Lectoure", "Auvillar", "Moissac", "Cabrerets", "Cahors", "Bruniquel", "Saint-Antonin-Noble-Val", "Najac", "Puycelsi", "Castelnau-de-Montmiral", "Cordes-sur-Ciel", "Lauzerte", "Beaumont-de-Lomagne"]);P.splice(0,P.length,...P.filter(p=>DONE.has(p.c)));
+const DONE=new Set(["La Romieu", "Lectoure", "Auvillar", "Moissac", "Cabrerets", "Cahors", "Bruniquel", "Saint-Antonin-Noble-Val", "Najac", "Puycelsi", "Castelnau-de-Montmiral", "Cordes-sur-Ciel", "Lauzerte", "Beaumont-de-Lomagne", "Montpezat-de-Quercy", "Sarrant", "Solomiac", "Cologne", "Grenade", "Varen", "Penne", "Lalbenque", "Bouziès", "Fronton"]);P.splice(0,P.length,...P.filter(p=>DONE.has(p.c)));
 const SPEC=[];
 const nDone=()=>Object.keys(S.done).filter(id=>P.find(p=>p.id===id)).length;
 function unlocked(){const s=new Set();Object.keys(S.done).forEach(id=>{const p=P.find(x=>x.id===id);if(p)s.add(p.v)});SPEC.forEach(x=>{if(nDone()>=x.need)s.add(x.k)});return s}
@@ -800,7 +811,8 @@ const starsHTML=(n)=>`<div class="stars" id="stars" data-val="${n||0}" role="rad
 let G=null;
 const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const DIRS=["Nord","Est","Sud","Ouest"];
-function stepsFor(p){return (p.tr?p.tr.s.map(x=>x[0]):p.poi).map((poi,k)=>{const h=hsh(p.id+k),type=["number","choice","direction"][k%3];
+function stepsFor(p){if(p.tr&&p.tr.qs)return p.tr.qs.map((x,k)=>{const poi=p.tr.s[k][0];if(x.t==="number")return {poi,type:"number",q:x.q,ans:x.a,hint:null,opt:!!x.opt};const h=hsh(p.id+"o"+k),ord=[[0,1,2],[1,2,0],[2,0,1],[0,2,1],[1,0,2],[2,1,0]][h%6].filter(i=>i<x.o.length);x.o.forEach((_,i)=>{if(!ord.includes(i))ord.push(i)});return {poi,type:"choice",q:x.q,opts:ord.map(i=>x.o[i]),ans:ord.indexOf(x.a),hint:null,opt:!!x.opt}});
+ return (p.tr?p.tr.s.map(x=>x[0]):p.poi).map((poi,k)=>{const h=hsh(p.id+k),type=["number","choice","direction"][k%3];
  if(type==="number")return {poi,type,q:`Depuis le point d’observation, comptez les fenêtres, arches ou ouvertures visibles sur cet élément. Combien en voyez-vous ?`,ans:2+h%6,hint:"les petites lucarnes comptent aussi"};
  if(type==="choice")return {poi,type,q:"De quel matériau cet élément est-il principalement fait ?",opts:["Pierre","Brique","Bois"],ans:h%3,hint:null};
  return {poi,type,q:"Placez-vous face à cet élément. Dans quelle direction regardez-vous ?",ans:h%4,hint:"le soleil se lève à l’Est"}})}
@@ -815,7 +827,7 @@ const HELP=`<div class="helpbar"><button class="linkb" data-report="1"><svg view
 const NAV={map:null,me:null,accC:null,pos:null,acc:null,watch:null,follow:true,err:null};
 const NAVW=(l,f)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${l}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=${f}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
 const havM=(a,b)=>{const R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
-function navTarget(){const p=G&&G.p;if(!p||!p.tr||!p.tr.s||!p.tr.s[G.i])return null;const s=p.tr.s[G.i];return [s[2],s[1]]}
+function navTarget(){const p=G&&G.p;if(p&&p.tr&&p.tr.f&&G.i>=G.steps.length)return [p.tr.f[2],p.tr.f[1]];if(!p||!p.tr||!p.tr.s||!p.tr.s[G.i])return null;const s=p.tr.s[G.i];return [s[2],s[1]]}
 function navReal(){return !!(navTarget()&&typeof L!=="undefined")}
 function navDist(){const t=navTarget();if(!t)return null;if(TEST&&(G.t||0)>0)return Math.round(legM(G.i)*(1-G.t));if(NAV.pos)return Math.round(havM(NAV.pos,t));return null}
 const navArr=d=>d!=null&&d<=Math.max(25,Math.min(NAV.acc||0,40));
@@ -829,6 +841,7 @@ function initNav(){const el=document.getElementById("navmap");if(!el||typeof L==
  const photo=L.tileLayer(NAVW("ORTHOIMAGERY.ORTHOPHOTOS","image/jpeg"),{maxNativeZoom:19,maxZoom:20});
  if(p.tr.g)L.polyline(p.tr.g.map(q=>[q[1],q[0]]),{color:c,weight:5,opacity:.85}).addTo(m);
  L.marker([p.lat,p.lon],{icon:L.divIcon({className:"",iconSize:[24,24],iconAnchor:[12,12],html:'<b class="navp">P</b>'})}).addTo(m);
+ if(p.tr.f){const fin=G.i>=G.steps.length;L.marker([p.tr.f[2],p.tr.f[1]],{icon:hexIcon("★",fin?"#fff":"#E2DDD2",c,fin?c:"#fff",fin),zIndexOffset:fin?1000:0}).addTo(m)}
  p.tr.s.forEach((s,j)=>{if(j>=G.steps.length)return;const done=j<k||G.arr[j],cur=j===k;L.marker([s[2],s[1]],{icon:hexIcon(j+1,cur?"#fff":done?c:"#E2DDD2",c,cur?c:"#fff",cur),zIndexOffset:cur?1000:0}).addTo(m)});
  const Ctl=L.Control.extend({onAdd(){const d=L.DomUtil.create("div","navctl");d.innerHTML='<button type="button" class="mapsw" data-navme="1">Me recentrer</button><button type="button" class="mapsw" data-navlayer="1">Photos</button>';L.DomEvent.disableClickPropagation(d);
   d.querySelector("[data-navme]").onclick=()=>{NAV.follow=true;if(NAV.pos&&t)m.fitBounds([NAV.pos,t],{padding:[40,40],maxZoom:18});else if(NAV.pos)m.setView(NAV.pos,18)};
@@ -837,10 +850,11 @@ function initNav(){const el=document.getElementById("navmap");if(!el||typeof L==
  m.on("dragstart",()=>{NAV.follow=false});
  if(NAV.pos&&t)m.fitBounds([NAV.pos,t],{padding:[40,40],maxZoom:18});else m.setView(t,17);
  NAV.map=m;[60,350,800].forEach(ms=>setTimeout(()=>{if(NAV.map===m)m.invalidateSize()},ms));startWatch();onPos(true)}
-function onPos(init){if(!G||G.mode!=="nav")return;if(NAV.map&&NAV.pos){if(!NAV.me){NAV.accC=L.circle(NAV.pos,{radius:NAV.acc||10,color:"#2F7DD1",weight:1,fillOpacity:.12,interactive:false}).addTo(NAV.map);NAV.me=L.circleMarker(NAV.pos,{radius:8,color:"#fff",weight:3,fillColor:"#2F7DD1",fillOpacity:1}).addTo(NAV.map);const t=navTarget();if(t){NAV.map.fitBounds([NAV.pos,t],{padding:[40,40],maxZoom:18});init=true}}else{NAV.me.setLatLng(NAV.pos);NAV.accC.setLatLng(NAV.pos).setRadius(NAV.acc||10)}if(NAV.follow&&!init)NAV.map.panTo(NAV.pos,{animate:true})}updDist()}
+function onPos(init){if(!G||(G.mode!=="nav"&&G.mode!=="fin"))return;if(NAV.map&&NAV.pos){if(!NAV.me){NAV.accC=L.circle(NAV.pos,{radius:NAV.acc||10,color:"#2F7DD1",weight:1,fillOpacity:.12,interactive:false}).addTo(NAV.map);NAV.me=L.circleMarker(NAV.pos,{radius:8,color:"#fff",weight:3,fillColor:"#2F7DD1",fillOpacity:1}).addTo(NAV.map);const t=navTarget();if(t){NAV.map.fitBounds([NAV.pos,t],{padding:[40,40],maxZoom:18});init=true}}else{NAV.me.setLatLng(NAV.pos);NAV.accC.setLatLng(NAV.pos).setRadius(NAV.acc||10)}if(NAV.follow&&!init)NAV.map.panTo(NAV.pos,{animate:true})}updDist()}
 function updDist(){const el=document.getElementById("ndist");if(!el||!G)return;const d=navDist();
  el.textContent=navArr(d)?"Vous êtes arrivés":d!=null?(d>=1000?(d/1000).toLocaleString("fr-FR",{maximumFractionDigits:1})+" km":d+" m"):NAV.err===1?"GPS refusé":"Recherche GPS…";
  const g=document.getElementById("gpsmsg");if(g)g.textContent=NAV.err===1?"Autorisez la localisation dans les réglages du téléphone pour suivre votre position.":NAV.pos?`Position GPS en direct (précision ± ${Math.round(NAV.acc||0)} m). La question s’ouvre une fois sur place.`:"Recherche de votre position GPS…";
+ if(G.mode==="fin"){if(navArr(d)&&!G.finArr){G.finArr=true;drawStep()}return}
  if(navArr(d)&&!G.arr[G.i]&&!document.querySelector("[data-openq]"))drawStep()}
 function navHTML(){const p=G.p,c=V[D(p)].c,k=G.i,target=G.steps[k],pts=stepPts(),from=pts[k],to=pts[k+1],t=G.t||0,u=[from[0]+(to[0]-from[0])*t,from[1]+(to[1]-from[1])*t],real=navReal(),dist=real?navDist():Math.round(legM(k)*(1-t)),arrived=real?navArr(dist):dist<=25,back=G.arr[k];
  const svg=`<svg viewBox="0 0 100 100" class="nmap" role="img" aria-label="Plan de la piste"><rect width="100" height="100" fill="#F7F5F0"/><path d="M0 70 C20 62 35 80 55 72 S85 60 100 66" stroke="#D6E7F1" stroke-width="6" fill="none"/><polyline points="${pts.map(q=>q.join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2 2" opacity=".6"/>
@@ -851,7 +865,7 @@ function navHTML(){const p=G.p,c=V[D(p)].c,k=G.i,target=G.steps[k],pts=stepPts()
  <div class="nmapw">${real?`<div id="navmap" class="navmap" role="img" aria-label="Carte détaillée avec votre position"></div>`:svg}<div class="ndist" id="ndist">${back||arrived?"Vous êtes arrivés":dist!=null?`${dist} m`:"Recherche GPS…"}</div></div>
  <p class="gps"><span class="live"></span><span id="gpsmsg">${real?"Recherche de votre position GPS…":"Suivez le tracé jusqu’au point : la question s’ouvre une fois sur place."}</span></p>
  ${back?"":`<div class="warn"><b>Prudence sur ce trajet</b><ul>${legWarn(k).map(w=>`<li>${w}</li>`).join("")}</ul></div>`}</div>
- <div class="pbar one">${back||arrived?`<button class="btn blue" data-openq="1">${back?"Revenir à la question":`Ouvrir la question ${k+1}`}</button>`:`<button class="btn blue" disabled>Question ${k+1} : approchez-vous du point</button>${TEST?`<button class="linkb" data-walk="1">Simuler la marche (mode test)</button>`:""}`}${HELP}</div>`}
+ <div class="pbar one">${back||arrived?`<button class="btn blue" data-openq="1">${back?"Revenir à la question":`Ouvrir la question ${k+1}`}</button>`:`<button class="btn blue" disabled>Question ${k+1} : approchez-vous du point</button>${TEST?`<button class="linkb" data-walk="1">Simuler la marche (mode test)</button>`:""}`}${target.opt&&!back?`<button class="linkb" data-skipopt="1">Passer cette étape facultative</button>`:""}${HELP}</div>`}
 function stepHTML(){const p=G.p,s=G.steps[G.i],a=G.ans[G.i],n=G.steps.length,c=V[D(p)].c,last=G.i===n-1;
  let input="";
  if(s.type==="number")input=`<div class="stepper" role="group" aria-label="Votre réponse"><button class="sbtn" data-num="-1" aria-label="Moins">−</button><output id="numv" aria-live="polite">${a??0}</output><button class="sbtn" data-num="1" aria-label="Plus">+</button></div>`;
@@ -874,12 +888,29 @@ function resultHTML(){const p=G.p,wrong=G.steps.map((s,k)=>G.ans[k]!==s.ans?k:-1
  ${S.jokers>0?`<button class="btn alt full" style="margin-top:8px" data-joker="1">Utiliser un joker (${S.jokers} restant${S.jokers>1?"s":""})</button>`:`<p class="meta">Plus de joker : il en revient un tous les 3 camins réussis sans faute.</p>`}
  <button class="linkb" id="quit" style="margin-top:6px">Quitter la piste</button>${HELP}</div>`}
 function check(){G.checks++;G.queue=null;G.review=false;const wrong=G.steps.filter((s,k)=>G.ans[k]!==s.ans).length;
- if(!wrong){let msg="";if(G.checks===1){S.perfect=(S.perfect||0)+1;if(S.perfect%3===0&&S.jokers<3){S.jokers++;msg="Trois camins sans faute : un joker vous est rendu !"}save()}clearInterval(walkT);$(".panel").classList.remove("full");openSheet("Piste réussie",playHTML(G.p,G.checks===1?"Sans faute du premier coup !":"Toutes les réponses sont justes !"),tintOf(D(G.p)));if(msg)toast(msg);return}
+ if(!wrong){let msg="";if(G.checks===1){S.perfect=(S.perfect||0)+1;if(S.perfect%3===0&&S.jokers<3){S.jokers++;msg="Trois camins sans faute : un joker vous est rendu !"}save()}clearInterval(walkT);if(G.p.tr&&G.p.tr.f){G.win=G.checks===1?"Sans faute du premier coup !":"Toutes les réponses sont justes !";G.mode="fin";G.i=G.steps.length;G.t=0;G.finArr=false;drawStep();if(msg)toast(msg);return}$(".panel").classList.remove("full");openSheet("Piste réussie",playHTML(G.p,G.checks===1?"Sans faute du premier coup !":"Toutes les réponses sont justes !"),tintOf(D(G.p)));if(msg)toast(msg);return}
  G.mode="res";$("#sheetBody").innerHTML=resultHTML();$(".panel").scrollTop=0}
 let walkT=null;
 function openReport(){if($("#repov"))return;document.body.insertAdjacentHTML("beforeend",`<div id="repov" class="repov" role="dialog" aria-modal="true" aria-labelledby="rtitle"><div class="repbox"><h2 id="rtitle">Signaler un problème</h2><p class="meta">${G?`${esc(G.p.t)} · étape ${G.i+1}`:""}</p><label class="lab" for="rtype">Type de problème</label><select id="rtype" class="field"><option value="">Choisir…</option><option>Danger sur le trajet</option><option>Élément disparu ou modifié</option><option>Cache abîmée ou vide</option><option>Erreur dans une question</option><option>Autre</option></select><label class="lab" for="rtext" style="display:block;margin-top:10px">Précisions (facultatif)</label><textarea id="rtext" maxlength="600" style="min-height:90px"></textarea><p id="rerr" role="alert" style="color:var(--terre);font-weight:700;margin:4px 0 0"></p><div class="row" style="margin-top:10px"><button class="btn alt" data-repclose="1" style="flex:1">Annuler</button><button class="btn blue" data-repsend="1" style="flex:1.4">Envoyer</button></div><p class="meta" style="margin:8px 0 0">Votre messagerie s’ouvre pour envoyer le signalement à l’équipe. En cas de danger immédiat, appelez le 112.</p></div></div>`);$("#rtype").focus()}
 function startGame(p){clearInterval(walkT);G={p,steps:stepsFor(p),i:0,ans:[],arr:[],mode:"nav",t:0,checks:0,queue:null,review:false};openSheet(p.t,navHTML(),tintOf(D(p)));$(".panel").classList.add("full");if(navReal())setTimeout(initNav,0)}
-const drawStep=()=>{$("#sheetBody").innerHTML=G.mode==="nav"?navHTML():stepHTML();$(".panel").scrollTop=0;if(G.mode==="nav"&&navReal())setTimeout(initNav,0);else if(NAV.map){try{NAV.map.remove()}catch(e){}NAV.map=null}};
+const drawStep=()=>{$("#sheetBody").innerHTML=G.mode==="nav"?navHTML():G.mode==="fin"?finHTML():G.mode==="cad"?cadHTML():stepHTML();$(".panel").scrollTop=0;if((G.mode==="nav"||G.mode==="fin")&&navReal())setTimeout(initNav,0);else if(NAV.map){try{NAV.map.remove()}catch(e){}NAV.map=null}};
+function finHTML(){const p=G.p,c=V[D(p)].c,f=p.tr.f,real=navReal(),dist=real?navDist():Math.round(legM(G.i)*(1-(G.t||0))),arrived=G.finArr||(real?navArr(dist):dist<=25);
+ return `<div class="play"><div class="prog"><div class="dots">${gems()}</div><span class="meta">Dernier point</span></div>
+ <div class="nav-head"><b>${arrived?"Vous êtes au point final":"Rendez-vous au point final"}</b><div class="meta">${esc(f[0])}</div></div>
+ <p class="meta" style="margin:0 0 8px">${esc(G.win||"Toutes les réponses sont justes !")} Il reste à rejoindre le point final pour ouvrir le cadenas du Veilleur.</p>
+ <div class="nmapw">${real?`<div id="navmap" class="navmap" role="img" aria-label="Carte détaillée avec votre position"></div>`:""}<div class="ndist" id="ndist">${arrived?"Vous êtes arrivés":dist!=null?`${dist} m`:"Recherche GPS…"}</div></div>
+ <p class="gps"><span class="live"></span><span id="gpsmsg">${real?"Recherche de votre position GPS…":"Suivez le tracé jusqu’au point final."}</span></p></div>
+ <div class="pbar one">${arrived?`<button class="btn blue" data-opencad="1">Ouvrir le cadenas</button>`:`<button class="btn blue" disabled>Cadenas : approchez-vous du point final</button>${TEST?`<button class="linkb" data-walk="1">Simuler la marche (mode test)</button>`:""}`}${HELP}</div>`}
+function cadHTML(){const p=G.p,c=V[D(p)].c,q=(p.tr.cad||[]).filter(k=>G.steps[k-1]),f=p.tr.f;
+ const lst=q.length>1?q.slice(0,-1).join(", ")+" et "+q[q.length-1]:String(q[0]||"");
+ const code=q.map(k=>String(G.steps[k-1].ans)).join(" - ");
+ return `<div class="pbody" style="text-align:center"><img src="${img(D(p))}" alt="" style="width:100px;height:136px;object-fit:contain"><h3>Le cadenas du Veilleur</h3>
+ <div class="box" style="text-align:left;background:#EAF6EE;border-color:#BFE3CB"><b>Pour déverrouiller le cadenas, il faut les réponses ${q.length>1?"des questions":"de la question"} ${lst}.</b>
+ <ul class="res" style="margin:8px 0 0">${q.map(k=>`<li class="okr"><span class="dotr"></span>Question ${k} · ${esc(G.steps[k-1].poi)}${G.joker?` : <b>${G.steps[k-1].ans}</b>`:""}</li>`).join("")}</ul>
+ ${G.joker?`<p class="meta" style="margin:8px 0 0">Avec le joker, le code est donné : <b>${code}</b></p>`:`<p class="meta" style="margin:8px 0 0">Mettez vos réponses dans l’ordre, de la première à la dernière question.</p>`}</div>
+ <div class="box" style="text-align:left;display:flex;gap:12px;align-items:center;margin-top:10px">${badge(D(p))}<div><b>La cache</b><p class="meta" style="margin:2px 0 0">Elle se trouve près du point final : ${esc(f[0])}.</p></div></div>
+ ${TEST?`<p class="demo">Mode test · code : ${code}</p>`:""}
+ <button class="btn blue full" data-found="${p.id}">J’ai ouvert le cadenas</button><button class="btn alt full" style="margin-top:8px" id="quit">Quitter la piste</button>${HELP}</div>`}
 function playHTML(p,title,joker){return `<div class="pbody" style="text-align:center"><img src="${img(D(p))}" alt="" style="width:110px;height:150px;object-fit:contain"><h3>${title||"Toutes les réponses sont justes !"}</h3>
  <div class="box" style="text-align:left;display:flex;gap:12px;align-items:center;background:#EAF6EE;border-color:#BFE3CB">${badge(D(p))}<div><b>Coordonnées de la cache</b><div class="code" style="font-size:1em;letter-spacing:.02em;margin:4px 0">${coords(p)}</div><p class="meta" style="margin:0">${joker?"Camin validé avec un joker.":"Bravo, toutes vos réponses sont justes."}</p></div></div>
  <button class="btn blue full" data-found="${p.id}">J’ai trouvé la cache</button><button class="btn alt full" style="margin-top:8px" id="quit">Quitter la piste</button>${HELP}</div>`}
@@ -1220,13 +1251,15 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,.pin");if
  if(t.dataset.opt&&G){G.ans[G.i]=+t.dataset.opt;return drawStep()}
  if(t.dataset.dir&&G){G.ans[G.i]=+t.dataset.dir;return drawStep()}
 
- if(t.dataset.walk&&G){clearInterval(walkT);walkT=setInterval(()=>{if(!G||G.mode!=="nav"||!$("#sheet").classList.contains("on")){clearInterval(walkT);return}G.t=Math.min(1,(G.t||0)+0.08);if(navReal()){updDist();if(G.t>=1){clearInterval(walkT);drawStep()}}else{drawStep();if(G.t>=1)clearInterval(walkT)}},250);return}
+ if(t.dataset.walk&&G){clearInterval(walkT);walkT=setInterval(()=>{if(!G||(G.mode!=="nav"&&G.mode!=="fin")||!$("#sheet").classList.contains("on")){clearInterval(walkT);return}G.t=Math.min(1,(G.t||0)+0.08);if(navReal()){updDist();if(G.t>=1){clearInterval(walkT);drawStep()}}else{drawStep();if(G.t>=1)clearInterval(walkT)}},250);return}
+ if(t.dataset.skipopt&&G){clearInterval(walkT);const s=G.steps[G.i];G.ans[G.i]=s.ans;G.arr[G.i]=true;if(G.i===G.steps.length-1)return check();G.i++;G.mode=G.arr[G.i]?"q":"nav";G.t=0;return drawStep()}
+ if(t.dataset.opencad&&G){clearInterval(walkT);G.mode="cad";return drawStep()}
  if(t.dataset.openq&&G){clearInterval(walkT);G.arr[G.i]=true;G.mode="q";return drawStep()}
  if(t.dataset.tomap&&G){G.mode="nav";G.t=1;return drawStep()}
  if(t.dataset.gostep&&G){if(G.queue)return;G.i=+t.dataset.gostep;G.mode="q";return drawStep()}
  if(t.dataset.fixstart&&G){G.queue=G.steps.map((s,k)=>G.ans[k]!==s.ans?k:-1).filter(k=>k>=0);G.i=G.queue[0];G.mode="q";return drawStep()}
  if(t.dataset.reviewstart&&G){G.review=true;G.queue=null;G.i=0;G.mode="q";return drawStep()}
- if(t.dataset.joker&&G){if(S.jokers<1)return;S.jokers--;save();clearInterval(walkT);$(".panel").classList.remove("full");return openSheet("Camin validé",playHTML(G.p,"Camin validé avec un joker",true),tintOf(G.p.v))}
+ if(t.dataset.joker&&G){if(S.jokers<1)return;S.jokers--;save();clearInterval(walkT);if(G.p.tr&&G.p.tr.f){G.joker=true;G.win="Camin validé avec un joker";G.mode="fin";G.i=G.steps.length;G.t=0;G.finArr=false;return drawStep()}$(".panel").classList.remove("full");return openSheet("Camin validé",playHTML(G.p,"Camin validé avec un joker",true),tintOf(G.p.v))}
  if(t.dataset.speak){const el=$("#qtext");if(!el)return;try{if(!("speechSynthesis" in window))throw 0;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(el.textContent.replace(/[()]/g,""));u.lang="fr-FR";u.rate=.95;speechSynthesis.speak(u)}catch(e){toast("La lecture à voix haute n’est pas disponible sur cet appareil.")}return}
  if(t.dataset.report)return openReport();
  if(t.dataset.repsend){const ty=$("#rtype").value,tx=$("#rtext").value.trim();if(!ty){$("#rerr").textContent="Choisissez le type de problème.";return}(S.reports=S.reports||[]).push({piste:G?G.p.id:null,etape:G?G.i+1:null,type:ty,texte:tx,date:new Date().toISOString()});save();$("#repov").remove();const sub=`Signalement Piste d’Òc : ${ty}${G?` (${G.p.t}, étape ${G.i+1})`:""}`;location.href=`mailto:contact@piste-d-oc.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(tx||"")}`;toast("Merci pour votre signalement !");return}
