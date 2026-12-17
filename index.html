@@ -711,7 +711,7 @@ function initMap(){
  map=L.map("lmap",{zoomControl:false,minZoom:5,maxZoom:18,maxBounds:[[38.5,-7.5],[49.5,11.5]]}).fitBounds([[42.35,-0.35],[45.05,4.85]]);
  const base=L.tileLayer(wmts("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2","image/png"),{maxZoom:18,attribution:"© IGN – Plan IGN"}).addTo(map);
  const photo=L.tileLayer(wmts("ORTHOIMAGERY.ORTHOPHOTOS","image/jpeg"),{maxZoom:18,attribution:"© IGN – Photographies aériennes"});
- const SW=L.Control.extend({onAdd(){const b=L.DomUtil.create("button","mapsw");b.type="button";const set=()=>{const on=map.hasLayer(photo);b.textContent=on?"Plan":"Photos";b.setAttribute("aria-label",on?"Afficher le plan":"Afficher les photos aériennes")};set();
+ const SW=L.Control.extend({onAdd(){const b=L.DomUtil.create("button","mapsw");b.type="button";const set=()=>{const on=map.hasLayer(photo);b.textContent=on?"Plan":"Satellite";b.setAttribute("aria-label",on?"Afficher le plan":"Afficher la vue satellite")};set();
   L.DomEvent.disableClickPropagation(b);b.onclick=()=>{if(map.hasLayer(photo)){map.removeLayer(photo);base.addTo(map)}else{map.removeLayer(base);photo.addTo(map)}set()};return b}});
  new SW({position:"topright"}).addTo(map);
  base.on("tileload",()=>{if(!tilesOk){tilesOk=true;$("#mapnote").textContent="Pincez pour zoomer jusqu’aux villages et aux routes."}});
@@ -880,16 +880,16 @@ function stopWatch(){if(NAV.watch!=null){try{navigator.geolocation.clearWatch(NA
 function hexIcon(n,fill,stroke,txt,big){const s=big?38:28;return L.divIcon({className:"hexm"+(big?" cur":""),iconSize:[s,s],iconAnchor:[s/2,s/2],html:`<svg viewBox="0 0 24 24" width="${s}" height="${s}"><polygon points="12,1 22,6.5 22,17.5 12,23 2,17.5 2,6.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text x="12" y="16" font-size="10" font-weight="700" text-anchor="middle" fill="${txt}" font-family="Inter,system-ui,sans-serif">${n}</text></svg>`})}
 function initNav(){const el=document.getElementById("navmap");if(!el||typeof L==="undefined")return;if(NAV.map){try{NAV.map.remove()}catch(e){}}NAV.me=null;NAV.accC=null;
  const p=G.p,k=G.i,c=V[D(p)].c,t=navTarget();
- const m=L.map(el,{zoomControl:false,attributionControl:false,maxZoom:20,tap:true});L.control.zoom({position:"bottomright"}).addTo(m);
+ const m=L.map(el,{zoomControl:false,attributionControl:false,maxZoom:20,tap:true});
  const plan=L.tileLayer(NAVW("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2","image/png"),{maxNativeZoom:18,maxZoom:20}).addTo(m);
  const photo=L.tileLayer(NAVW("ORTHOIMAGERY.ORTHOPHOTOS","image/jpeg"),{maxNativeZoom:19,maxZoom:20});
  {const W=wpIdx(p),lt=legT(),fr=W.wps[lt-1];if(fr&&t)L.polyline([fr,t],{color:c,weight:4,opacity:.9,dashArray:"2 9",lineCap:"round"}).addTo(m)}
  L.marker([p.lat,p.lon],{icon:L.divIcon({className:"",iconSize:[24,24],iconAnchor:[12,12],html:'<b class="navp">P</b>'})}).addTo(m);
  if(p.tr.f&&G.i>=G.steps.length){const fin=true;L.marker([p.tr.f[2],p.tr.f[1]],{icon:hexIcon("★",fin?"#fff":"#E2DDD2",c,fin?c:"#fff",fin),zIndexOffset:fin?1000:0}).addTo(m)}
  p.tr.s.forEach((s,j)=>{if(j>=G.steps.length||j>k)return;const done=j<k||G.arr[j],cur=j===k;L.marker([s[2],s[1]],{icon:hexIcon(j+1,cur?"#fff":done?c:"#E2DDD2",c,cur?c:"#fff",cur),zIndexOffset:cur?1000:0}).addTo(m)});
- const Ctl=L.Control.extend({onAdd(){const d=L.DomUtil.create("div","navctl");d.innerHTML='<button type="button" class="mapsw" data-navme="1">Me recentrer</button><button type="button" class="mapsw" data-navlayer="1">Photos</button>';L.DomEvent.disableClickPropagation(d);
+ const Ctl=L.Control.extend({onAdd(){const d=L.DomUtil.create("div","navctl");d.innerHTML='<button type="button" class="mapsw" data-navlayer="1">Satellite</button><button type="button" class="mapsw" data-navme="1">Me recentrer</button>';L.DomEvent.disableClickPropagation(d);
   d.querySelector("[data-navme]").onclick=()=>{NAV.follow=true;if(NAV.pos&&t)m.fitBounds([NAV.pos,t],{padding:[40,40],maxZoom:18});else if(NAV.pos)m.setView(NAV.pos,18)};
-  d.querySelector("[data-navlayer]").onclick=e=>{const b=e.currentTarget;if(m.hasLayer(photo)){m.removeLayer(photo);plan.addTo(m);b.textContent="Photos"}else{m.removeLayer(plan);photo.addTo(m);b.textContent="Plan"}};return d}});
+  d.querySelector("[data-navlayer]").onclick=e=>{const b=e.currentTarget;if(m.hasLayer(photo)){m.removeLayer(photo);plan.addTo(m);b.textContent="Satellite"}else{m.removeLayer(plan);photo.addTo(m);b.textContent="Plan"}};return d}});
  new Ctl({position:"topright"}).addTo(m);
  m.on("dragstart",()=>{NAV.follow=false});
  if(NAV.pos&&t)m.fitBounds([NAV.pos,t],{padding:[40,40],maxZoom:18});else m.setView(t,17);
