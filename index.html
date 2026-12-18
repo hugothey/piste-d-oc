@@ -1002,7 +1002,8 @@ function finHTML(){const p=G.p,c=V[D(p)].c,f=p.tr.f,real=navReal(),dist=real?nav
  <div class="nmapw">${real?`<div id="navmap" class="navmap" role="img" aria-label="Carte détaillée avec votre position"></div>`:""}<div class="ndist" id="ndist">${arrived?"Vous êtes arrivés":dist!=null?`${dist} m`:"Recherche GPS…"}</div></div>
  <p class="gps"><span class="live"></span><span id="gpsmsg">${real?"Recherche de votre position GPS…":"Suivez la ligne jusqu’au point final."}</span></p></div>
  <div class="pbar one">${arrived?`<button class="btn blue" data-opencad="1">Ouvrir le cadenas</button>`:`<button class="btn blue" disabled>Cadenas : approchez-vous du point final</button>${TEST?`<div class="tlinks"><button class="linkb" data-walk="1">Simuler la marche (test)</button><button class="linkb" data-walkspd="1">Vitesse ×${SIM.mult}</button></div>`:""}`}${HELP}</div>`}
-function lockDigits(q){return q.map(k=>String(G.steps[k-1].ans)).join("").replace(/\D/g,"").split("").map(Number)}
+function codeOf(s){return s.type==="choice"?((String(s.opts[s.ans]).match(/\d+/)||[""])[0]):String(s.ans)}
+function lockDigits(q){return q.map(k=>codeOf(G.steps[k-1])).join("").replace(/\D/g,"").split("").map(Number)}
 function lockHTML(q){const dg=lockDigits(q);if(!G.lockv||G.lockv.length!==dg.length)G.lockv=G.joker?dg.slice():dg.map(()=>0);
  return `<div class="lockw"><div class="lockbox" id="lockbox"><svg class="lkshk" viewBox="0 0 192 166" aria-hidden="true"><defs><linearGradient id="lksg" x1="0" x2="1"><stop offset="0" stop-color="#8d939a"/><stop offset=".45" stop-color="#f4f6f8"/><stop offset="1" stop-color="#6c7278"/></linearGradient></defs><path d="M22 166V80a74 74 0 0 1 148 0v86" fill="none" stroke="url(#lksg)" stroke-width="30" stroke-linecap="round"/></svg>
  <div class="lkbody"><svg class="lkx" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#6b420c"><path d="M-2 -9h4v7h7v4h-7v7h-4v-7h-7v-4h7z"/><circle cx="0" cy="-10.5" r="1.4"/><circle cx="10.5" cy="0" r="1.4"/><circle cx="0" cy="10.5" r="1.4"/><circle cx="-10.5" cy="0" r="1.4"/></g></svg>
@@ -1010,10 +1011,10 @@ function lockHTML(q){const dg=lockDigits(q);if(!G.lockv||G.lockv.length!==dg.len
  <div class="lkarr">${G.lockv.map((_,i)=>`<div><button data-lk="${i}" data-lkd="1" aria-label="Chiffre ${i+1} plus">▲</button><button data-lk="${i}" data-lkd="-1" aria-label="Chiffre ${i+1} moins">▼</button></div>`).join("")}</div><p class="lkmsg" id="lkmsg"></p></div>`}
 function cadHTML(){const p=G.p,c=V[D(p)].c,q=(p.tr.cad||[]).filter(k=>G.steps[k-1]),f=p.tr.f;
  const lst=q.length>1?q.slice(0,-1).join(", ")+" et "+q[q.length-1]:String(q[0]||"");
- const code=q.map(k=>String(G.steps[k-1].ans)).join(" - ");
+ const code=q.map(k=>codeOf(G.steps[k-1])).join(" - ");
  return `<div class="pbody cadfit" style="text-align:center"><h3>Le cadenas du Veilleur</h3>
  <div class="box" style="text-align:left;background:#EAF6EE;border-color:#BFE3CB"><b>Le code : ${q.length>1?"les réponses des questions":"la réponse de la question"} ${lst}${q.length>1?", dans l’ordre":""}.</b>
- <ul class="res" style="margin:6px 0 0">${q.map(k=>`<li class="okr"><span class="dotr"></span>Question ${k} · ${esc(G.steps[k-1].poi)}${G.joker?` : <b>${G.steps[k-1].ans}</b>`:""}</li>`).join("")}</ul>
+ <ul class="res" style="margin:6px 0 0">${q.map(k=>`<li class="okr"><span class="dotr"></span>Question ${k} · ${esc(G.steps[k-1].poi)}${G.joker?` : <b>${codeOf(G.steps[k-1])}</b>`:""}</li>`).join("")}</ul>
  ${G.joker?`<p class="meta" style="margin:6px 0 0">Avec le joker, le code est donné : <b>${code}</b></p>`:""}</div>
  ${TEST?`<p class="demo">Mode test · code : ${code}</p>`:""}${lockHTML(q)}<button class="btn blue full" data-lockgo="${p.id}">Ouvrir le cadenas</button><div class="tlinks"><button class="linkb" id="quit">Quitter la piste</button></div>${HELP}</div>`}
 function playHTML(p,title,joker){return `<div class="pbody" style="text-align:center"><img src="${img(D(p))}" alt="" style="width:110px;height:150px;object-fit:contain"><h3>${title||"Toutes les réponses sont justes !"}</h3>
