@@ -303,7 +303,7 @@ textarea{min-height:130px;resize:vertical}.field{height:48px}
 .stats .comb{border:0;background:var(--bleu2);border-radius:14px;cursor:pointer;font:inherit;color:inherit}
 #v-carte.on{padding:0}
 .top{padding-bottom:6px}.land{height:56px;-webkit-mask-image:linear-gradient(#0000,#000 40%,#000 70%,#0000);mask-image:linear-gradient(#0000,#000 40%,#000 70%,#0000)}
-.mapwrap{margin:0;height:440px;border:0;background:#C4DEEE;overflow:hidden;position:relative}
+.mapwrap{margin:0;height:max(440px,calc(100dvh - 330px));border:0;background:#C4DEEE;overflow:hidden;position:relative}
 .mapwrap::before{content:"";position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(#fff,#fff0);z-index:940;pointer-events:none}
 .mapnote{font-size:.7em;padding:3px 10px;border-radius:12px;background:rgba(255,255,255,.85)}
 .mapsearch{position:absolute;top:12px;left:12px;right:12px;z-index:950;display:flex;gap:8px}
@@ -764,9 +764,9 @@ let PINS=null;
 function initMap(){
  if(!window.L){return fallback("Carte simplifiée : la carte détaillée a besoin du réseau. Pincez avec deux doigts pour zoomer.")}
  const wmts=(layerName,fmt)=>`https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layerName}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=${fmt}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
- map=L.map("lmap",{zoomControl:false,minZoom:5,maxZoom:18,maxBounds:[[38.5,-7.5],[49.5,11.5]]}).fitBounds([[42.35,-0.35],[45.05,4.85]]);
- const base=L.tileLayer(wmts("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2","image/png"),{maxZoom:18,attribution:"© IGN – Plan IGN"}).addTo(map);
- const photo=L.tileLayer(wmts("ORTHOIMAGERY.ORTHOPHOTOS","image/jpeg"),{maxZoom:18,attribution:"© IGN – Photographies aériennes"});
+ map=L.map("lmap",{zoomControl:false,minZoom:5,maxZoom:20,maxBounds:[[38.5,-7.5],[49.5,11.5]]}).fitBounds([[42.35,-0.35],[45.05,4.85]]);
+ const base=L.tileLayer(wmts("GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2","image/png"),{maxNativeZoom:18,maxZoom:20,attribution:"© IGN – Plan IGN"}).addTo(map);
+ const photo=L.tileLayer(wmts("ORTHOIMAGERY.ORTHOPHOTOS","image/jpeg"),{maxNativeZoom:19,maxZoom:20,attribution:"© IGN – Photographies aériennes"});
  const SW=L.Control.extend({onAdd(){const b=L.DomUtil.create("button","mapsw");b.type="button";const set=()=>{const on=map.hasLayer(photo);b.textContent=on?"Plan":"Satellite";b.setAttribute("aria-label",on?"Afficher le plan":"Afficher la vue satellite")};set();
   L.DomEvent.disableClickPropagation(b);b.onclick=()=>{if(map.hasLayer(photo)){map.removeLayer(photo);base.addTo(map)}else{map.removeLayer(base);photo.addTo(map)}set()};return b}});
  new SW({position:"topright"}).addTo(map);
